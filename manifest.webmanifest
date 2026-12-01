@@ -1,0 +1,25 @@
+{
+  "name": "Feirinha da Agricultura Familiar — Maranhão",
+  "short_name": "Feirinha",
+  "description": "Pescado, mel, babaçu, frutas, hortaliças, substratos e mudas de cooperativas e associações da agricultura familiar do Maranhão. Pedido pelo WhatsApp.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#3b6792",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pescados", "short_name": "Pescados", "url": "./index.html?cat=pescado", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
+    { "name": "Mel e derivados", "short_name": "Mel", "url": "./index.html?cat=mel", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
+    { "name": "Babaçu", "short_name": "Babaçu", "url": "./index.html?cat=babacu", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] },
+    { "name": "Hortaliças", "short_name": "Hortaliças", "url": "./index.html?cat=hortalicas", "icons": [{ "src": "icone-192.png", "sizes": "192x192" }] }
+  ]
+}

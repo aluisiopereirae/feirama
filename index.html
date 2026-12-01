@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3b6792">
+
+<!-- instalação como aplicativo (PWA) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Feirinha">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Feirinha da Agricultura Familiar · Maranhão</title>
+<meta name="description" content="Pescado, mel, babaçu, frutas, hortaliças, substratos e mudas de cooperativas e associações da agricultura familiar do Maranhão. Monte sua lista e envie o pedido pelo WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+
+<style>
+/* reset do app fica na camada mais baixa: os componentes do DS Embrapa (@layer embp) vencem */
+@layer app-reset;
+@layer app-reset{
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{background:none;border:none;cursor:pointer;padding:0}
+  img{display:block}
+}
+/* Embrapa — tokens (gerado de tokens.json) */
+:root,[data-theme="light"]{--azul-claro:#a3ccee;--azul-medio:#4a96d2;--azul-embrapa:#004993;--azul-escuro:#001f47;--verde-claro:#a7d5c2;--verde-medio:#009f5e;--verde-embrapa:#00773d;--verde-escuro:#003617;--verde-limao:#c7d530;--verde-grama:#74b959;--verde-agua:#03979d;--amarelo:#ffcd1c;--laranja:#f39325;--marrom:#914c15;--branco:#ffffff;--cinza-claro:#e6e6e6;--cinza-medio-claro:#c2c2c2;--cinza-medio:#8e8e8d;--cinza-medio-escuro:#6b6b6a;--cinza-escuro:#454444;--preto:#000000;--fundo:var(--branco);--fundo-suave:var(--cinza-claro);--texto:var(--cinza-escuro);--texto-titulo:var(--azul-escuro);--texto-secundario:var(--cinza-medio-escuro);--texto-sobre-cor:var(--branco);--link:var(--azul-embrapa);--borda:var(--cinza-medio);--divisoria:var(--cinza-medio-claro);--foco:var(--azul-embrapa);--web-azul-noite:#00264c;--web-azul:#3a74b0;--web-azul-link:#447aac;--web-azul-gelo:#b4d0e7;--web-azul-ceu:#7ea7ce;--web-azul-rodape:#8bb0d3;--web-azul-cabecalho:#3b6792;--web-cinza-fundo:#ececec;--web-cinza-menu:#f6f6f6;--web-grafite:#333333;--web-texto-base:#272833;--web-cinza-texto:#58595b;--web-borda-base:#dddddd;--ac-preto:#000000;--ac-amarelo:#ffd700;--ac-laranja:#ff4500;--web-fundo:var(--branco);--web-fundo-secao:var(--web-cinza-fundo);--web-fundo-escuro:var(--web-azul-noite);--web-texto:var(--web-texto-base);--web-titulo:var(--web-azul-noite);--web-texto-claro:var(--branco);--web-link:var(--web-azul-link);--web-link-hover:var(--web-azul-noite);--web-acao:var(--web-azul);--web-texto-acao:var(--branco);--web-acao-hover:var(--web-azul-noite);--web-borda:var(--web-borda-base);--web-foco:var(--web-azul-noite);--web-fundo-claro:var(--web-azul-gelo);--web-fundo-medio:var(--web-azul);--web-fundo-grafite:var(--web-grafite);--web-fundo-cabecalho:var(--web-azul-cabecalho);--web-fundo-menu:var(--web-cinza-menu);--web-texto-apoio-escuro:var(--web-azul-gelo);--web-link-rodape:var(--web-azul-rodape);--web-botao-icone:var(--web-azul-ceu);--web-botao-icone-texto:var(--web-azul-noite);--web-botao-secundario-fundo:var(--branco);--web-botao-secundario-texto:var(--web-azul);--web-contorno:#ffffff00;--web-texto-meta:var(--web-cinza-texto);--web-espaco-4:4px;--web-espaco-8:8px;--web-espaco-10:10px;--web-espaco-16:1rem;--web-espaco-20:20px;--web-espaco-25:25px;--web-espaco-32:2rem;--web-espaco-48:3rem;--web-raio-caixa:5px;--web-raio-card:8px;--web-raio-botao:20px;--web-raio-link:30px;--web-raio-campo:32px;--web-raio-circulo:50%;--web-container:1590px;--web-conteudo-largo:1520px;--web-texto-largura:880px;--web-bp-sm:576px;--web-bp-md:768px;--web-bp-lg:992px;--web-bp-xl:1180px;--web-bp-xxl:1530px;--opacidade-elemento-transparente:0.6;--opacidade-filtro-com-texto:0.75;--opacidade-filtro-sem-texto:0.5;--font-sans:Roboto, Arial, sans-serif;--font-condensed:"Roboto Condensed", Roboto, Arial, sans-serif;--font-serif:"Roboto Serif", Georgia, serif;--font-slab:"Roboto Slab", Roboto, serif;--font-mono:"Roboto Mono", ui-monospace, monospace;--font-web:Inter, Arial, sans-serif;}
+[data-theme="alto-contraste"]{--fundo:#000000;--fundo-suave:#000000;--texto:#ffd700;--texto-titulo:#ffd700;--texto-secundario:#ffd700;--texto-sobre-cor:#ffd700;--link:#ffd700;--borda:#ffffff;--divisoria:#ffffff;--foco:#ff4500;--web-fundo:var(--ac-preto);--web-fundo-secao:var(--ac-preto);--web-fundo-escuro:var(--ac-preto);--web-texto:var(--ac-amarelo);--web-titulo:var(--ac-amarelo);--web-texto-claro:var(--ac-amarelo);--web-link:var(--ac-amarelo);--web-link-hover:var(--ac-laranja);--web-acao:var(--ac-amarelo);--web-texto-acao:var(--ac-preto);--web-acao-hover:var(--ac-laranja);--web-borda:var(--branco);--web-foco:var(--ac-laranja);--web-fundo-claro:var(--ac-preto);--web-fundo-medio:var(--ac-preto);--web-fundo-grafite:var(--ac-preto);--web-fundo-cabecalho:var(--ac-preto);--web-fundo-menu:var(--ac-preto);--web-texto-apoio-escuro:var(--ac-amarelo);--web-link-rodape:var(--ac-amarelo);--web-botao-icone:var(--ac-amarelo);--web-botao-icone-texto:var(--ac-preto);--web-botao-secundario-fundo:var(--ac-preto);--web-botao-secundario-texto:var(--ac-amarelo);--web-contorno:var(--branco);--web-texto-meta:var(--ac-amarelo);}
+
+/* Embrapa — camada web (embrapa-web.css)
+   Reproduz a aparência atual do Portal Embrapa e dos sites de Unidade (tema embrapa-portal-theme,
+   Liferay DXP + Clay) com os MESMOS nomes de classe já publicados.
+   Serve a dois usos:
+   a) dentro do Liferay, por cima do tema atual, sem quebrar páginas fora do padrão;
+   b) em páginas simples (HTML avulso, inclusive gerado por IA): <body class="embp-web">
+      já dá tipografia, títulos, links, listas, tabelas, formulários e grades com a cara dos sites.
+   Regras de convivência:
+   1. Tudo vive em @layer embp: qualquer CSS sem camada (tema atual, estilos inline dos templates,
+      páginas fora do padrão) continua vencendo. Nada quebra ao incluir este arquivo.
+   2. Seletores em :where() (especificidade 0): o tema legado sempre ganha empates.
+   3. Valores vêm de tokens.json (tokens.css); os valores após a vírgula em var() são só reserva.
+   4. Sem !important. */
+@layer embp.base, embp.componentes, embp.utilitarios;
+
+@layer embp.base {
+  :where(.embp-web) {
+    font-family: var(--font-web, Inter, Arial, sans-serif);
+    font-size: 1rem; line-height: 24px;
+    color: var(--web-texto, #272833);
+    background: var(--web-fundo, #ffffff);
+  }
+  :where(.embp-web) :where(a) { color: var(--web-link, #447aac); }
+  :where(.embp-web) :where(a:hover) { color: var(--web-link-hover, #00264c); }
+  :where(.embp-web) :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--web-foco, #00264c); outline-offset: 2px;
+  }
+  :where(.embp-web) :where(img) { max-width: 100%; height: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.embp-web) *, :where(.embp-web) *::before, :where(.embp-web) *::after { transition: none !important; transform: none !important; }
+  }
+  /* Elementos de texto (páginas simples). Dentro do Liferay o tema atual continua valendo. */
+  :where(.embp-web) { margin: 0; -webkit-font-smoothing: antialiased; }
+  :where(.embp-web) :where(h1, h2, h3, h4) { margin: 0 0 var(--web-espaco-16, 1rem); font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.embp-web) :where(h1) { font-size: 2rem; line-height: 38px; max-width: var(--web-texto-largura, 880px); }
+  :where(.embp-web) :where(h2) { font-size: 1.953rem; line-height: 1.2; }
+  :where(.embp-web) :where(h3) { font-size: 1.1875rem; line-height: 24px; }
+  :where(.embp-web) :where(h4) { font-size: 1rem; line-height: 24px; }
+  :where(.embp-web) :where(* + h2) { margin-top: var(--web-espaco-48, 3rem); }
+  :where(.embp-web) :where(* + h3) { margin-top: var(--web-espaco-32, 2rem); }
+  :where(.embp-web) :where(.portlet-title-text, .embp-cards-card-title) { margin-top: 0; }
+  :where(.embp-web) :where(p, ul, ol, dl, table, blockquote, figure) { margin: 0 0 var(--web-espaco-16, 1rem); }
+  /* Listas de texto: só as sem classe e fora de <nav>, para não afetar menus, cards e rodapé */
+  :where(.embp-web) :where(ul:not([class], nav ul), ol:not([class], nav ol)) { padding-left: 1.25rem; }
+  :where(.embp-web) :where(ul:not([class], nav ul), ol:not([class], nav ol)) > :where(li + li) { margin-top: 4px; }
+  :where(.embp-web) :where(strong, b) { font-weight: 600; }
+  :where(.embp-web) :where(small) { font-size: .875rem; }
+  :where(.embp-web) :where(hr) { border: 0; border-top: 1px solid var(--web-borda, #dddddd); margin: var(--web-espaco-32, 2rem) 0; }
+  :where(.embp-web) :where(blockquote) { padding-left: 20px; border-left: 4px solid var(--web-fundo-claro, #b4d0e7); }
+  :where(.embp-web) :where(figcaption) { margin-top: 6px; font-size: .8125rem; color: var(--web-texto-meta, #58595b); }
+  :where(.embp-web) :where(table) { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  :where(.embp-web) :where(th, td) { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--web-borda, #dddddd); }
+  :where(.embp-web) :where(thead th) { background: var(--web-fundo-escuro, #00264c); color: var(--web-texto-claro, #ffffff); font-weight: 600; border-bottom: 0; }
+  :where(.embp-web) :where(tbody tr:nth-child(even)) { background: var(--web-fundo-secao, #ececec); }
+  :where(.embp-web) :where(caption) { caption-side: top; text-align: left; padding-bottom: 8px; font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.embp-web) :where(label) { display: block; margin-bottom: 4px; font-weight: 600; font-size: .875rem; }
+  :where(.embp-web) :where(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]), select, textarea) {
+    width: 100%; max-width: 640px; box-sizing: border-box; padding: 8px 12px; font: inherit; color: var(--web-texto, #272833);
+    background: var(--web-fundo, #ffffff); border: 1px solid var(--cinza-medio, #8e8e8d); border-radius: var(--web-raio-caixa, 5px);
+  }
+  :where(.embp-web) :where(code, pre) { font-family: ui-monospace, Consolas, monospace; font-size: .875rem; }
+  :where(.embp-web) :where(pre) { padding: 16px; overflow-x: auto; background: var(--web-fundo-secao, #ececec); border-radius: var(--web-raio-caixa, 5px); }
+  /* Título de seção (portlet) */
+  :where(.portlet-title-text) {
+    display: block; margin: 0 0 var(--web-espaco-16, 1rem);
+    font-size: 1.953rem; line-height: 1.2; font-weight: 600;
+    color: var(--web-titulo, #00264c);
+  }
+}
+
+@layer embp.componentes {
+  /* ---------- Seção / portlet ---------- */
+  :where(.embp-secao) { max-width: var(--web-container, 1590px); margin: 0 auto var(--web-espaco-48, 3rem); padding: 0 var(--web-espaco-32, 2rem); }
+  :where(.sem-limite-de-largura) { max-width: none; }
+  :where(.sem-margem-superior) { margin-top: 0; }
+  :where(.tp-fundo-cinza-claro) { background: var(--web-fundo-secao, #ececec); }
+  :where(.tp-fundo-azul-claro) { background: var(--web-fundo-claro, #b4d0e7); }
+  :where(.tp-fundo-azul-medio) { background: var(--web-fundo-medio, #3a74b0); }
+  :where(.tp-fundo-azul-escuro) { background: var(--web-fundo-escuro, #00264c); }
+  :where(.tp-fundo-cinza-escuro) { background: var(--web-fundo-grafite, #333333); }
+  :where(.tp-fundo-azul-medio, .tp-fundo-azul-escuro, .tp-fundo-cinza-escuro) :where(.portlet-title-text) { color: var(--web-texto-claro, #ffffff); }
+  :where(.tp-fundo-cinza-claro, .tp-fundo-azul-claro, .tp-fundo-azul-medio, .tp-fundo-azul-escuro, .tp-fundo-cinza-escuro) { padding-top: var(--web-espaco-32, 2rem); padding-bottom: var(--web-espaco-32, 2rem); }
+
+  /* ---------- Botões ---------- */
+  :where(.botao-ver-mais) { display: flex; justify-content: center; margin-top: var(--web-espaco-16, 1rem); }
+  :where(.embp-button) {
+    display: block; width: fit-content; margin: 1rem 0; text-align: center; text-decoration: none;
+    padding: var(--web-espaco-4, 4px) var(--web-espaco-10, 10px);
+    background: var(--web-acao, #3a74b0); color: var(--web-texto-acao, #ffffff);
+    border: 1px solid var(--web-acao, #3a74b0); border-radius: var(--web-raio-botao, 20px);
+    font: inherit; cursor: pointer;
+  }
+  :where(.embp-button.grande) { padding: 10px 20px; border-radius: var(--web-raio-link, 30px); }
+  :where(.embp-button):hover { background: var(--web-acao-hover, #00264c); border-color: var(--web-acao-hover, #00264c); color: var(--web-texto-acao, #ffffff); text-decoration: none; }
+  :where(.embp-cards-link) {
+    display: inline-block; margin: 20px; padding: 7px 20px; text-decoration: none;
+    border-radius: var(--web-raio-link, 30px); border: 1px solid var(--web-botao-secundario-texto, #3a74b0);
+    background: var(--web-botao-secundario-fundo, #ffffff); color: var(--web-botao-secundario-texto, #3a74b0);
+  }
+  :where(.embp-cards-link):hover { background: var(--web-acao, #3a74b0); color: var(--web-texto-acao, #ffffff); border-color: transparent; text-decoration: none; }
+  :where(.embp-cards-link) :where(i, svg) { font-size: 12px; margin-left: 6px; }
+
+  /* ---------- Cards de destaque (com e sem chapéu) ---------- */
+  :where(.embp-cards-with-tags, .embp-cards-new) {
+    display: grid; grid-template-columns: 1fr; gap: var(--web-espaco-20, 20px);
+    padding: var(--web-espaco-25, 25px) 0; margin: 0; list-style: none;
+  }
+  @media (min-width: 800px) { :where(.embp-cards-with-tags, .embp-cards-new) { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 950px) { :where(.embp-cards-with-tags, .embp-cards-new) { grid-template-columns: repeat(3, 1fr); } }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card) {
+    display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+    background: var(--web-fundo-secao, #ececec); color: var(--web-texto, #272833);
+    border-radius: var(--web-raio-card, 8px); border: 1px solid var(--web-contorno, transparent); transition: transform .35s ease;
+  }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):hover { transform: translateY(-0.25rem); }
+  :where(.embp-cards-with-tags-card-img, .embp-cards-new-card-img) { min-height: 200px; background: var(--web-borda-base, #dddddd) center / cover no-repeat; }
+  :where(.embp-cards-with-tags-card.sem, .embp-cards-new-card.sem) :where(.embp-cards-with-tags-card-img, .embp-cards-new-card-img) { display: none; }
+  :where(.embp-cards-with-tags-card-txt, .embp-cards-new-card-txt) { display: flex; flex-direction: column; align-items: flex-start; }
+  :where(.embp-cards-with-tags-card-txt) > :where(span) {
+    margin: 1rem 20px 0; font-size: 0.75rem; line-height: 18px; letter-spacing: 0.075rem; text-transform: uppercase;
+  }
+  :where(.embp-cards-card-title) { margin: 0; padding: 20px 20px 0; font-size: 1.1875rem; line-height: 24px; font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.embp-cards-with-tags) :where(.embp-cards-card-title) { padding-top: 10px; }
+  :where(.embp-cards-card-title) :where(a) { color: inherit; text-decoration: none; }
+  :where(.embp-cards-card-title) :where(a):hover { text-decoration: underline; }
+  :where(.embp-cards-card-text) { padding: 10px 20px 0; }
+  :where(.embp-cards-card-text) :where(p) { margin: 0 0 .5rem; }
+  :where(.embp-cards-card-text) :where(a) { color: var(--web-titulo, #00264c); font-weight: 700; }
+  @media (min-width: 950px) {
+    :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.esquerda, .direita) { display: flex; }
+    :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.direita) { flex-direction: row-reverse; }
+    :where(.esquerda, .direita) > :where(.embp-cards-with-tags-card-img, .embp-cards-new-card-img) { flex: 1; }
+    :where(.esquerda, .direita) > :where(.embp-cards-with-tags-card-txt, .embp-cards-new-card-txt) { flex: 1; }
+  }
+  /* Um único card ocupando a largura (apenas-uma-li) */
+  :where(.apenas-uma-li-ul) { grid-template-columns: 1fr; }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.apenas-uma-li):hover { transform: none; }
+  @media (min-width: 950px) {
+    :where(.apenas-uma-li) > :where(.embp-cards-with-tags-card-txt, .embp-cards-new-card-txt) { min-height: 18rem; justify-content: center; max-width: 780px; }
+  }
+  /* Cores dos cards: nomes legados = paleta web */
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.branco) { background: var(--web-fundo, #ffffff); border: 1px solid var(--web-borda, #dddddd); }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.cinza-claro) { background: var(--web-fundo-secao, #ececec); }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.azul-claro) { background: var(--web-fundo-claro, #b4d0e7); }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.azul-medio) { background: var(--web-fundo-medio, #3a74b0); }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.azul-escuro) { background: var(--web-fundo-escuro, #00264c); }
+  :where(.embp-cards-with-tags-card, .embp-cards-new-card):where(.cinza-escuro) { background: var(--web-fundo-grafite, #333333); }
+  :where(.azul-medio, .azul-escuro, .cinza-escuro) :where(.embp-cards-card-title, .embp-cards-card-text, .embp-cards-card-text a, .embp-cards-with-tags-card-txt > span) { color: var(--web-texto-claro, #ffffff); }
+  :where(.azul-medio, .azul-escuro, .cinza-escuro) :where(.embp-cards-link) { border-color: var(--branco, #ffffff); }
+  :where(.azul-medio) :where(.embp-cards-link):hover { background: var(--web-acao-hover, #00264c); color: var(--web-texto-acao, #ffffff); }
+  :where(.azul-escuro) :where(.embp-cards-link) { color: var(--web-titulo, #00264c); }
+  :where(.azul-escuro) :where(.embp-cards-link):hover { background: var(--web-fundo-claro, #b4d0e7); color: var(--web-titulo, #00264c); }
+  :where(.azul-claro) :where(.embp-cards-link) { color: var(--web-titulo, #00264c); }
+
+  /* ---------- Lista de notícias (cards com imagem e data) ---------- */
+  :where(.embp-cards-container) {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--web-espaco-20, 20px); padding: var(--web-espaco-20, 20px) 0; margin: 0; list-style: none;
+  }
+  :where(.card-1-coluna) :where(.embp-cards-container) { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { :where(.card-3-colunas) :where(.embp-cards-container) { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 767.98px) { :where(.embp-cards-container) { grid-template-columns: 1fr; } }
+  :where(.embp-cards-container) > :where(li) {
+    border: 1px solid var(--web-borda, #dddddd); border-radius: var(--web-raio-card, 8px);
+    background: var(--web-fundo, #ffffff); overflow: hidden; transition: transform .5s;
+  }
+  :where(.embp-cards-container) > :where(li):hover { transform: translateY(-10px); }
+  :where(.embp-cards-container) > :where(li) > :where(.img) { display: block; height: 235px; overflow: hidden; background: var(--web-fundo-secao, #ececec); }
+  :where(.embp-cards-container) > :where(li) > :where(.img) :where(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  :where(.embp-cards-container) > :where(li):hover :where(.img img) { transform: scale(1.1); }
+  :where(.sem-imagem) :where(.embp-cards-container) > :where(li) > :where(.img) { display: none; }
+  :where(.embp-cards-container) > :where(li) > :where(div) { padding: 1.5rem 1.75rem; }
+  :where(.embp-cards-list-header) { display: flex; gap: 10px; font-size: 0.75rem; line-height: 18px; letter-spacing: 0.075rem; text-transform: uppercase; }
+  :where(.embp-cards-list-header) > :where(span:first-child) { border-right: 1px solid currentColor; padding-right: 10px; }
+  :where(.embp-cards-list-header) :where(b) { font-weight: 400; }
+  :where(.embp-cards-container) :where(a.title) { display: block; margin-top: 10px; font-size: 1.1875rem; line-height: 1.2; font-weight: 600; color: var(--web-titulo, #00264c); text-decoration: none; }
+  :where(.embp-cards-container) :where(.description) { margin-top: 8px; }
+  :where(.embp-cards-container) :where(a.link) { display: inline-flex; gap: 6px; align-items: center; margin-top: 10px; font-weight: 700; font-size: .875rem; text-decoration: none; color: var(--web-titulo, #00264c); }
+  :where(.card-fundo-cinza-claro) :where(.embp-cards-container) > :where(li) { background: var(--web-fundo-secao, #ececec); }
+  :where(.card-fundo-azul-claro) :where(.embp-cards-container) > :where(li) { background: var(--web-fundo-claro, #b4d0e7); }
+  :where(.card-fundo-azul-medio) :where(.embp-cards-container) > :where(li) { background: var(--web-fundo-medio, #3a74b0); }
+  :where(.card-fundo-azul-escuro) :where(.embp-cards-container) > :where(li) { background: var(--web-fundo-escuro, #00264c); }
+  :where(.card-fundo-cinza-escuro) :where(.embp-cards-container) > :where(li) { background: var(--web-fundo-grafite, #333333); }
+  :where(.card-texto-branco) :where(.embp-cards-container) > :where(li),
+  :where(.card-texto-branco) :where(.embp-cards-container) :where(a.title, a.link) { color: var(--web-texto-claro, #ffffff); }
+
+  /* Lista compacta (Outras notícias) */
+  :where(.embp-latest-news) { list-style: none; margin: 0; padding: 0; }
+  :where(.embp-latest-news_item) { display: flex; gap: var(--web-espaco-20, 20px); padding: 14px 0; border-bottom: 1px solid var(--web-borda, #dddddd); }
+  :where(.embp-latest-news_item) :where(.header) { font-size: .75rem; letter-spacing: .075rem; color: var(--web-texto-meta, #58595b); }
+  :where(.embp-latest-news_item) :where(a) { font-weight: 600; color: var(--web-titulo, #00264c); text-decoration: none; }
+  :where(.embp-latest-news_item-thumbnail) { width: 160px; flex: none; border-radius: var(--web-raio-card, 8px); overflow: hidden; }
+  :where(.sem-imagem) :where(.embp-latest-news_item-thumbnail) { display: none; }
+
+  /* ---------- Busca de seção ---------- */
+  :where(.embp-search-box) { margin-top: .82rem; padding: var(--web-espaco-32, 2rem); background: var(--web-fundo-claro, #b4d0e7); border-radius: var(--web-raio-caixa, 5px); color: var(--web-texto, #272833); }
+  :where(.embp-search-box-title) { margin: 0 0 4px; font-size: 1.125rem; font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.embp-search-box-geral) { display: flex; max-width: 640px; margin: 12px 0 8px; }
+  :where(.embp-search-box-input) { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--cinza-medio, #8e8e8d); border-right: 0; border-radius: var(--web-raio-campo, 32px) 0 0 var(--web-raio-campo, 32px); font: inherit; color: var(--preto, #000000); background: var(--branco, #ffffff); }
+  :where(.embp-search-box-button) { padding: 10px 20px; min-width: 56px; border: 0; border-radius: 0 var(--web-raio-campo, 32px) var(--web-raio-campo, 32px) 0; background: var(--web-acao, #3a74b0); color: var(--web-texto-acao, #ffffff); font: inherit; cursor: pointer; }
+  :where(.embp-search-box-button):hover { background: var(--web-acao-hover, #00264c); }
+  :where(.embp-search-box) :where(p) { margin: 0; font-size: .875rem; }
+
+  /* ---------- Cabeçalho do portal ---------- */
+  :where(.embp_header) { background: var(--web-fundo-cabecalho, #3b6792); color: var(--web-texto-claro, #ffffff); }
+  :where(.embp_header_container) { max-width: var(--web-container, 1590px); margin: 0 auto; padding: 14px var(--web-espaco-32, 2rem); display: flex; align-items: center; gap: 35px; flex-wrap: wrap; }
+  :where(.embp_header_logo) { display: block; flex: none; }
+  :where(.embp_header_logo) :where(img, svg) { width: 117px; min-width: 100px; height: auto; display: block; }
+  :where(.embp_header_container_menus) { flex: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  :where(.embp_header_menu_top_list, .embp_header_menu_bottom_list) { display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; margin: 0; padding: 0; justify-content: flex-end; }
+  :where(.embp_header_menu_top_list_nav_item, .embp_header_menu_bottom_list_nav_item) > :where(a) {
+    display: flex; gap: 5px; align-items: center; color: var(--web-texto-claro, #ffffff);
+    font-size: .875rem; line-height: 21px; font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent;
+  }
+  :where(.embp_header_menu_top_list_nav_item, .embp_header_menu_bottom_list_nav_item) > :where(a):hover { border-bottom-color: var(--web-cinza-fundo, #ececec); color: var(--web-texto-claro, #ffffff); }
+  :where(.embp_header_accessibility_list) { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+
+  /* ---------- Cabeçalho de Unidade ---------- */
+  :where(.embp_unidades_header) { background: var(--web-fundo, #ffffff); padding: var(--web-espaco-16, 1rem) 0; }
+  :where(.embp_unidades_header) > :where(div) { max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); display: flex; align-items: center; justify-content: space-between; }
+  :where(.embp_unidades_header_logo) { height: 46px; min-width: 117px; display: block; }
+  :where(.embp_unidades_header_list_menu) { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  :where(.embp_unidades_header_list_menu_item) > :where(a, button) {
+    box-sizing: border-box; width: 37px; height: 37px; display: grid; place-items: center; padding: 8px; border: 0; border-radius: var(--web-raio-circulo, 50%);
+    background: var(--web-botao-icone, #7ea7ce); color: var(--web-botao-icone-texto, #00264c); font: inherit; font-size: .875rem; text-transform: uppercase; cursor: pointer; text-decoration: none;
+  }
+  :where(.embp_unidades_header_list_menu_item) > :where(a, button):hover { background: var(--web-acao-hover, #00264c); color: var(--web-texto-claro, #ffffff); }
+  :where(.embp_unidades_header_list_menu_item) :where(svg) { width: 20px; height: 20px; }
+
+  /* ---------- Banners ---------- */
+  :where(.embp_unidades_banner) { position: relative; min-height: 356px; display: flex; align-items: flex-end; overflow: hidden; color: var(--web-texto-claro, #ffffff); }
+  :where(.embp_unidades_banner_img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  :where(.embp_unidades_banner)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0, 38, 76, .8) 26%, rgba(0, 38, 76, 0) 117%); }
+  :where(.embp_unidades_banner) > :where(div) { position: relative; z-index: 2; width: 100%; max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); }
+  :where(.embp_unidades_banner_title) { margin: 0; padding-bottom: 25px; display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+  :where(.embp_unidades_banner_title) > :where(span:first-child) { font-size: .95rem; font-weight: 400; letter-spacing: .075rem; line-height: 1.2rem; text-transform: uppercase; }
+  :where(.embp_unidades_banner_title) :where(a) { color: inherit; text-decoration: none; }
+  :where(.embp_unidades_banner_title) :where(span:last-child) { font-size: 2.5rem; line-height: 38px; }
+
+  :where(.embp-banner-rotativo-carousel) { position: relative; height: 60vh; min-height: 380px; overflow: hidden; color: var(--web-texto-claro, #ffffff); }
+  :where(.embp-banner-rotativo-carousel) :where(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  :where(.embp-banner-background) { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #00264c, rgba(0, 38, 76, .25) 70%); }
+  :where(.banner-content) { position: absolute; z-index: 3; left: 0; right: 0; bottom: 12%; max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); display: flex; flex-direction: column; align-items: flex-start; }
+  :where(.banner-content) :where(h3) { margin: 0 0 5px; font-size: .75rem; letter-spacing: .075rem; text-transform: uppercase; font-weight: 600; }
+  :where(.banner-content) :where(h2) { margin: 0 0 12px; max-width: 880px; font-size: 2.441rem; line-height: 1.2; font-weight: 600; }
+  :where(.banner-content) :where(p) { margin: 0 0 16px; max-width: 760px; }
+  :where(.banner-content) :where(a) { display: inline-block; padding: 10px 20px; border-radius: var(--web-raio-link, 30px); background: var(--web-acao, #3a74b0); color: var(--web-texto-acao, #ffffff); text-decoration: none; }
+  :where(.banner-content) :where(a):hover { background: var(--web-acao-hover, #00264c); color: var(--web-texto-acao, #ffffff); }
+  @media (max-width: 768px) { :where(.banner-content) :where(h2) { font-size: 1.5rem; } }
+
+  /* ---------- Menu de Unidade + breadcrumb ---------- */
+  :where(.embp_unidades_menu) { background: var(--web-fundo-menu, #f6f6f6); }
+  :where(.embp_unidades_menu) :where(ul) { max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; min-height: 56px; align-items: center; }
+  :where(.embp_unidades_menu) :where(a) { font-size: .875rem; line-height: 21px; font-weight: 700; color: var(--web-titulo, #00264c); text-decoration: none; border-bottom: 2px solid transparent; }
+  :where(.embp_unidades_menu) :where(a):hover, :where(.embp_unidades_menu) :where(a[aria-current="page"]) { border-bottom-color: var(--web-botao-secundario-texto, #3a74b0); }
+  :where(.embp__breadcrumb, .embp_breadcrumb) :where(ol) { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: .75rem; }
+  :where(.embp__breadcrumb, .embp_breadcrumb) :where(a, span) { color: var(--web-texto-apoio-escuro, #b4d0e7); text-decoration: none; }
+  :where(.embp__breadcrumb, .embp_breadcrumb) :where(li + li)::before { content: "›"; margin-right: 6px; color: var(--web-texto-apoio-escuro, #b4d0e7); }
+  :where(.embp__breadcrumb, .embp_breadcrumb) :where([aria-current="page"]) { color: var(--web-texto-claro, #ffffff); font-weight: 600; }
+
+  /* ---------- Rodapé ---------- */
+  :where(.embp-footer) { background: var(--web-fundo-escuro, #00264c); color: var(--web-texto-claro, #ffffff); padding-top: var(--web-espaco-48, 3rem); }
+  :where(.embp-footer__container) { max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem) var(--web-espaco-32, 2rem); display: grid; grid-template-columns: minmax(240px, 1fr) 3fr; gap: var(--web-espaco-32, 2rem); }
+  @media (max-width: 991.98px) { :where(.embp-footer__container) { grid-template-columns: 1fr; } }
+  :where(.embp-footer__infos_logo) { width: 140px; display: block; margin-bottom: 16px; }
+  :where(.embp-footer__infos_logo) :where(svg) { width: 100%; height: auto; display: block; }
+  :where(.embp-footer__infos_info) { display: block; font-size: .875rem; line-height: 1.5; }
+  :where(.embp-footer__infos_title) { margin: 24px 0 12px; font-size: 1.5rem; line-height: 27.6px; font-weight: 600; color: var(--web-texto-claro, #ffffff); }
+  :where(.embp-footer__infos_social_menu) { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  :where(.embp-footer__infos_social_menu_item) :where(a) { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--web-texto-apoio-escuro, #b4d0e7); }
+  :where(.embp-footer__menus) { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--web-espaco-20, 20px); }
+  :where(.embp-footer__menus_menu) :where(h3) { margin: 0 0 10px; font-size: 1rem; font-weight: 600; color: var(--web-texto-claro, #ffffff); }
+  :where(.embp-footer__menus_menu) :where(ul) { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  :where(.embp-footer__menus_menu_item) :where(a) { font-size: .875rem; line-height: 18px; color: var(--web-link-rodape, #8bb0d3); text-decoration: none; }
+  :where(.embp-footer__menus_menu_item) :where(a):hover { color: var(--web-texto-claro, #ffffff); text-decoration: underline; }
+  :where(.embp-footer-stripe) { background: var(--web-fundo-secao, #ececec); border-bottom: 20px solid var(--web-fundo-claro, #b4d0e7); padding: 16px 0; color: var(--web-texto, #272833); }
+  :where(.embp-footer__container2) { background: var(--web-fundo-secao, #ececec); color: var(--web-texto, #272833); padding: 20px 24px; font-size: .875rem; }
+  :where(.embp-footer__container2) > :where(div) { max-width: var(--web-container, 1590px); margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  :where(.embp-footer__container2) :where(p) { margin: 0; }
+  :where(.embp-footer__container2) :where(a) { color: var(--web-titulo, #00264c); }
+
+  /* ---------- Conteúdos estruturados ---------- */
+  :where(.embp-news-detailed) { max-width: var(--web-texto-largura, 880px); }
+  :where(.visualizacao-noticias) :where(.titulo) { max-width: var(--web-texto-largura, 880px); margin: 8px 0 16px; font-size: 2rem; line-height: 38px; font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.data-categoria) { font-size: .75rem; letter-spacing: .075rem; text-transform: uppercase; color: var(--web-texto-meta, #58595b); display: flex; gap: 8px; }
+  :where(.embp-news-featured-media) { margin: 0 0 24px; }
+  :where(.embp-news-featured-img) { width: 100%; border-radius: var(--web-raio-card, 8px); }
+  :where(.embp-news-featured-media) :where(figcaption) { margin-top: 6px; font-size: .8125rem; color: var(--web-texto-meta, #58595b); }
+  :where(.embp-news-body) :where(p) { margin: 0 0 16px; line-height: 1.5; }
+  :where(.embp-news-body) :where(h2) { margin: 32px 0 8px; font-size: 1.375rem; line-height: 1.2; font-weight: 600; color: var(--web-texto, #272833); }
+  :where(.embp-news-body) :where(blockquote) { margin: 24px 0; padding-left: 20px; border-left: 4px solid var(--web-azul-gelo, #b4d0e7); font-size: 1.125rem; }
+  :where(.embp-news-contacts, .embp-news-detailed-more-info) { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--web-borda, #dddddd); font-size: .875rem; }
+
+  :where(.embp-dirigentes-card) { display: grid; grid-template-columns: 180px 1fr; gap: var(--web-espaco-32, 2rem); padding: var(--web-espaco-32, 2rem) 0; border-bottom: 1px solid var(--web-borda, #dddddd); }
+  @media (max-width: 767.98px) { :where(.embp-dirigentes-card) { grid-template-columns: 1fr; } }
+  :where(.embp-dirigentes-card-picture) { width: 180px; aspect-ratio: 1; object-fit: cover; border-radius: var(--web-raio-card, 8px); background: var(--web-fundo-secao, #ececec); }
+  :where(.embp-dirigentes-card-infos) > :where(span) { font-size: .75rem; letter-spacing: .075rem; text-transform: uppercase; color: var(--web-texto-meta, #58595b); }
+  :where(.embp-dirigentes-card-infos) :where(h2) { margin: 4px 0 12px; font-size: 1.5625rem; line-height: 30px; font-weight: 600; color: var(--web-titulo, #00264c); }
+
+  :where(.embp-licitations-contracts) { padding: 20px; margin-bottom: 20px; border: 1px solid var(--web-borda, #dddddd); border-radius: var(--web-raio-card, 8px); background: var(--web-fundo, #ffffff); }
+  :where(.embp-licitations-contracts) :where(h3) { margin: 0 0 12px; font-size: 1.1875rem; font-weight: 600; color: var(--web-titulo, #00264c); }
+  :where(.embp-licitations-contracts) :where(p) { margin: 0 0 6px; }
+  :where(.embp-licitations-contracts-link-editais-anexos) :where(a) { display: inline-block; margin: 8px 0; padding: 7px 20px; border-radius: var(--web-raio-link, 30px); border: 1px solid var(--web-botao-secundario-texto, #3a74b0); color: var(--web-botao-secundario-texto, #3a74b0); text-decoration: none; }
+}
+
+@layer embp.utilitarios {
+  /* Layout de páginas simples */
+  :where(.embp-container) { max-width: var(--web-container, 1590px); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); box-sizing: border-box; }
+  :where(.embp-container-texto) { max-width: calc(var(--web-texto-largura, 880px) + 4rem); margin: 0 auto; padding: 0 var(--web-espaco-32, 2rem); box-sizing: border-box; }
+  @media (max-width: 575.98px) { :where(.embp-container, .embp-container-texto) { padding: 0 var(--web-espaco-16, 1rem); } }
+  :where(.embp-main) { display: block; padding: var(--web-espaco-48, 3rem) 0; }
+  :where(.embp-secao-simples) { padding-top: var(--web-espaco-32, 2rem); padding-bottom: var(--web-espaco-32, 2rem); }
+  :where(.embp-grade) { display: grid; gap: var(--web-espaco-20, 20px); grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 768px) { :where(.embp-grade-2, .embp-grade-3) { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 950px) { :where(.embp-grade-3) { grid-template-columns: repeat(3, 1fr); } }
+  :where(.embp-centro) { display: flex; justify-content: center; }
+  :where(.embp-chapeu) { display: inline-block; font-size: .75rem; line-height: 18px; letter-spacing: .075rem; text-transform: uppercase; color: var(--web-texto-meta, #58595b); }
+  :where(.embp-destaque-texto) { font-size: 1.125rem; line-height: 1.5; color: var(--web-texto, #272833); max-width: var(--web-texto-largura, 880px); }
+  :where(.embp-aviso) { padding: 16px 20px; border-radius: var(--web-raio-card, 8px); background: var(--web-fundo-claro, #b4d0e7); color: var(--web-texto, #272833); border: 1px solid var(--web-contorno, transparent); }
+  :where(.embp-page-banner) { position: relative; padding: var(--web-espaco-48, 3rem) 0; background: var(--web-fundo-escuro, #00264c); color: var(--web-texto-claro, #ffffff); }
+  :where(.embp-page-banner) :where(h1) { color: var(--web-texto-claro, #ffffff); margin: 0; font-size: 2rem; line-height: 1.5; }
+  :where(.embp-page-banner) :where(.embp-chapeu) { color: var(--web-texto-apoio-escuro, #b4d0e7); }
+  :where(.embp-sr-only) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  :where(.embp-pular-conteudo) { position: absolute; left: 8px; top: -100px; padding: 8px 16px; background: var(--web-acao, #3a74b0); color: var(--web-texto-acao, #ffffff); z-index: 1000; }
+  :where(.embp-pular-conteudo):focus { top: 8px; }
+}
+
+
+/* ================================================================
+   FEIRINHA — camada do aplicativo
+   Só usa os tokens do Design System Embrapa (var(--web-*) e paleta
+   institucional), então o tema de alto contraste funciona sozinho.
+   ================================================================ */
+:root{
+  --app-sucesso:var(--verde-embrapa);
+  --app-alerta:#b3261e;
+  --app-raio:var(--web-raio-card);
+  --app-sombra:0 1px 2px rgba(0,38,76,.06), 0 10px 28px -14px rgba(0,38,76,.35);
+  --app-sombra-alta:0 24px 60px -20px rgba(0,38,76,.5);
+  --barra-h:76px;
+}
+[data-theme="alto-contraste"]{
+  --app-sucesso:var(--ac-amarelo);
+  --app-alerta:var(--ac-laranja);
+  --app-sombra:none; --app-sombra-alta:none;
+}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body.embp-web{overflow-x:hidden}
+body.travado{overflow:hidden}
+.oculto{display:none !important}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- cabeçalho ---------- */
+.embp_header_container{gap:16px 24px;padding-top:12px;padding-bottom:12px;flex-wrap:nowrap}
+.logo-embrapa{width:104px;height:auto;display:block}
+.app-marca{display:flex;align-items:center;gap:16px;min-width:0}
+.app-marca .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.35)}
+.app-nome{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.app-nome b{font-size:1.0625rem;font-weight:600;white-space:nowrap}
+.app-nome span{font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;color:var(--web-texto-apoio-escuro);white-space:nowrap}
+.topo-acoes{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.btn-circulo{
+  width:37px;height:37px;border-radius:50%;display:grid;place-items:center;
+  background:var(--web-botao-icone);color:var(--web-botao-icone-texto);font-weight:700;font-size:.875rem;
+}
+.btn-circulo:hover{background:var(--web-acao-hover);color:var(--web-texto-claro)}
+.btn-circulo svg{width:19px;height:19px}
+.btn-topo{
+  display:inline-flex;align-items:center;gap:8px;height:37px;padding:0 16px;border-radius:var(--web-raio-link);
+  border:1px solid rgba(255,255,255,.7);color:var(--web-texto-claro);font-size:.875rem;font-weight:600;white-space:nowrap;
+}
+.btn-topo:hover{background:var(--web-acao-hover);border-color:var(--web-acao-hover)}
+.btn-topo svg{width:18px;height:18px}
+.btn-topo.cheio{background:var(--branco);color:var(--web-titulo);border-color:var(--branco)}
+.btn-topo.cheio:hover{background:var(--web-fundo-claro);border-color:var(--web-fundo-claro)}
+[data-theme="alto-contraste"] .btn-topo.cheio{background:var(--ac-amarelo);color:var(--ac-preto)}
+.bolha{
+  min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;
+  background:var(--verde-embrapa);color:#fff;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums;
+}
+[data-theme="alto-contraste"] .bolha{background:var(--ac-preto);color:var(--ac-amarelo);outline:1px solid var(--ac-amarelo)}
+.btn-topo .rot{display:none}
+@media (min-width:720px){ .btn-topo .rot{display:inline} }
+@media (max-width:560px){
+  .app-marca .sep, .logo-embrapa{display:none}
+  .embp_header_container{padding-left:16px;padding-right:16px}
+}
+@media (min-width:561px) and (max-width:767.98px){ .app-nome span{display:none} }
+
+/* ---------- banner ---------- */
+.embp-page-banner{padding:28px 0 32px}
+.embp-page-banner .embp-chapeu{margin:16px 0 4px}
+.embp-page-banner h1{line-height:1.2}
+.embp-page-banner p.subtitulo{margin:8px 0 0;color:var(--web-texto-apoio-escuro);max-width:760px}
+.painel-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--web-espaco-20);margin:var(--web-espaco-25) 0 0;padding:0;list-style:none}
+.painel-stats li{background:var(--web-fundo);border:1px solid var(--web-contorno);border-radius:var(--web-raio-card);padding:14px 18px;color:var(--web-titulo)}
+.painel-stats b{display:block;font-size:1.75rem;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.painel-stats span{font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;color:var(--web-texto-meta)}
+.embp-search-box{margin-top:var(--web-espaco-25);padding:20px 24px}
+.embp-search-box-geral{max-width:720px;margin:10px 0 6px;position:relative}
+.embp-search-box-input{font-size:1rem;padding:10px 44px 10px 18px;max-width:none}
+.embp-search-box-input:focus{outline:2px solid var(--web-foco);outline-offset:1px}
+.limpa-busca{position:absolute;right:66px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;color:var(--cinza-medio-escuro);font-size:16px}
+.limpa-busca:hover{background:var(--web-fundo-secao)}
+.embp-search-box-button svg{width:18px;height:18px;display:block}
+@media (max-width:575.98px){
+  .embp-page-banner h1{font-size:1.5rem}
+  .painel-stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .painel-stats li{padding:10px 14px}
+  .painel-stats b{font-size:1.3rem}
+  .embp-search-box{padding:16px}
+}
+
+/* ---------- menu de categorias (menu de Unidade) ---------- */
+.menu-cat{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--web-borda)}
+.menu-cat ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:4px 26px}
+.menu-cat ul::-webkit-scrollbar{display:none}
+.menu-cat li{flex:none}
+.menu-cat button{
+  font-size:.875rem;line-height:21px;font-weight:700;color:var(--web-titulo);
+  border-bottom:2px solid transparent;padding:4px 0;white-space:nowrap;
+}
+.menu-cat button:hover{border-bottom-color:var(--web-botao-secundario-texto)}
+.menu-cat button[aria-current="true"]{border-bottom-color:var(--web-botao-secundario-texto);color:var(--web-botao-secundario-texto)}
+[data-theme="alto-contraste"] .menu-cat button[aria-current="true"]{color:var(--ac-amarelo);border-bottom-color:var(--ac-amarelo)}
+.menu-cat small{font-weight:400;color:var(--web-texto-meta);margin-left:4px;font-variant-numeric:tabular-nums}
+@media (max-width:575.98px){ .menu-cat ul{padding:0 16px} }
+
+/* ---------- filtros ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:0 0 var(--web-espaco-20)}
+.filtro{display:flex;flex-direction:column;gap:4px;min-width:200px;flex:1;max-width:340px}
+.filtro label{margin:0;font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;font-weight:600;color:var(--web-texto-meta)}
+.filtro select{padding:8px 12px;border:1px solid var(--cinza-medio);border-radius:var(--web-raio-caixa);background:var(--web-fundo);color:var(--web-texto);max-width:none}
+.filtro-ativo{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:var(--web-raio-botao);
+  background:var(--web-fundo-claro);color:var(--web-titulo);font-size:.8125rem;font-weight:600;
+}
+.filtro-ativo button{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--web-fundo);color:var(--web-titulo)}
+.titulo-secao{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:var(--web-espaco-16)}
+.titulo-secao .portlet-title-text{margin:0}
+@media (max-width:575.98px){ .portlet-title-text{font-size:1.5rem} .filtro{max-width:none} }
+
+/* ---------- grade de produtos ---------- */
+.grade{display:grid;gap:var(--web-espaco-20);grid-template-columns:repeat(auto-fill,minmax(232px,1fr));list-style:none;margin:0;padding:0}
+@media (max-width:575.98px){ .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} }
+.produto{
+  display:flex;flex-direction:column;overflow:hidden;background:var(--web-fundo);
+  border:1px solid var(--web-borda);border-radius:var(--web-raio-card);transition:transform .35s ease, box-shadow .35s ease;
+}
+.produto:hover{transform:translateY(-0.25rem);box-shadow:var(--app-sombra)}
+.foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--web-fundo-secao)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s;z-index:1}
+.produto:hover .foto img{transform:scale(1.06)}
+.tile{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:var(--tom, var(--web-azul));
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255,255,255,.35), transparent 42%),
+    linear-gradient(150deg, var(--tom, var(--web-azul)) 0%, color-mix(in srgb, var(--tom, var(--web-azul)) 62%, #00264c) 100%);
+}
+.tile span{font-size:clamp(40px, 9vw, 60px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+[data-theme="alto-contraste"] .tile{background:var(--ac-preto);border-bottom:1px solid var(--branco)}
+.selos{position:absolute;top:10px;left:10px;right:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.selo{
+  font-size:.6875rem;line-height:1;letter-spacing:.06rem;text-transform:uppercase;font-weight:600;
+  padding:5px 8px;border-radius:var(--web-raio-botao);background:var(--web-fundo-escuro);color:#fff;
+}
+.selo.fresco{background:var(--verde-embrapa)}
+.selo.agro{background:var(--verde-grama);color:var(--verde-escuro)}
+.selo.encomenda{background:var(--amarelo);color:var(--web-titulo)}
+[data-theme="alto-contraste"] .selo{background:var(--ac-preto);color:var(--ac-amarelo);border:1px solid var(--ac-amarelo)}
+.produto-info{padding:14px 16px 0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.produto-info .embp-chapeu{font-size:.6875rem;line-height:16px}
+.produto-info h3{margin:0;font-size:1.0625rem;line-height:1.3;font-weight:600;color:var(--web-titulo)}
+.produto-info p{margin:0;font-size:.875rem;line-height:1.4;color:var(--web-texto);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.link-produtor{
+  background:none;border:0;padding:0;cursor:pointer;
+  margin-top:4px;text-align:left;font-size:.8125rem;line-height:1.35;color:var(--web-link);font-weight:600;
+  display:flex;gap:6px;align-items:flex-start;
+}
+.link-produtor:hover{color:var(--web-link-hover);text-decoration:underline}
+.link-produtor span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.link-produtor svg{width:14px;height:14px;flex:none;margin-top:2px}
+.produto-preco{padding:12px 16px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.preco{font-size:1.25rem;font-weight:600;color:var(--web-titulo);font-variant-numeric:tabular-nums;line-height:1.1}
+.preco small{display:block;font-size:.6875rem;font-weight:400;letter-spacing:.06rem;text-transform:uppercase;color:var(--web-texto-meta);margin-top:3px}
+.btn-add{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:var(--web-raio-link);
+  background:var(--web-acao);color:var(--web-texto-acao);font-size:.875rem;font-weight:600;transition:background .15s;
+}
+.btn-add:hover{background:var(--web-acao-hover)}
+.btn-add svg{width:16px;height:16px}
+.passo-qtd{
+  display:inline-flex;align-items:center;gap:2px;height:38px;padding:3px;border-radius:var(--web-raio-link);
+  background:var(--web-fundo-claro);color:var(--web-titulo);
+}
+.passo-qtd button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:600;color:var(--web-titulo)}
+.passo-qtd button:hover{background:var(--web-fundo)}
+.passo-qtd .valor{min-width:58px;text-align:center;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums}
+[data-theme="alto-contraste"] .passo-qtd{border:1px solid var(--ac-amarelo)}
+[data-theme="alto-contraste"] .passo-qtd button{color:var(--ac-amarelo)}
+@media (max-width:575.98px){
+  .produto-info{padding:10px 12px 0}
+  .produto-info h3{font-size:.9375rem}
+  .produto-info p{display:none}
+  .produto-preco{padding:10px 12px 12px}
+  .preco{font-size:1.0625rem}
+  .btn-add{width:100%;justify-content:center}
+  .passo-qtd{width:100%;justify-content:space-between}
+}
+.vazio{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--web-texto-meta);
+  background:var(--web-fundo-secao);border-radius:var(--web-raio-card)}
+.vazio b{display:block;color:var(--web-titulo);font-size:1.1875rem;margin-bottom:6px}
+
+/* ---------- produtores ---------- */
+.secao-produtores{margin-top:var(--web-espaco-48);scroll-margin-top:72px}
+.grade-produtores{display:grid;gap:var(--web-espaco-20);grid-template-columns:repeat(auto-fill,minmax(260px,1fr));list-style:none;margin:var(--web-espaco-16) 0 0;padding:0}
+.card-produtor{
+  background:var(--web-fundo-secao);border-radius:var(--web-raio-card);border:1px solid var(--web-contorno);
+  padding:18px 20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;
+}
+.card-produtor h3{margin:0;font-size:1.0625rem;line-height:1.3;font-weight:600;color:var(--web-titulo)}
+.card-produtor .onde{font-size:.875rem;color:var(--web-texto)}
+.card-produtor .cats{font-size:.8125rem;color:var(--web-texto-meta)}
+.card-produtor .embp-cards-link{margin:8px 0 0;font-size:.875rem}
+
+/* ---------- barra fixa ---------- */
+.barra{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--web-fundo) 55%, transparent);
+  transform:translateY(130%);transition:transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.barra.aberta{transform:translateY(0)}
+.barra-btn{
+  max-width:640px;margin:0 auto;width:100%;background:var(--web-fundo-escuro);color:var(--web-texto-claro);
+  border-radius:var(--web-raio-link);padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:var(--app-sombra-alta);
+}
+[data-theme="alto-contraste"] .barra-btn{border:2px solid var(--ac-amarelo)}
+.barra-btn:hover{background:var(--web-azul)}
+.barra-btn .qt{font-size:.8125rem;font-weight:700;background:var(--verde-embrapa);padding:3px 10px;border-radius:var(--web-raio-botao);font-variant-numeric:tabular-nums}
+[data-theme="alto-contraste"] .barra-btn .qt{background:var(--ac-amarelo);color:var(--ac-preto)}
+.barra-btn .rot{font-weight:600}
+.barra-btn .tot{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;font-size:1.0625rem}
+
+/* ---------- gaveta ---------- */
+.cortina{position:fixed;inset:0;z-index:80;background:rgba(0,38,76,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.cortina.aberta{opacity:1;pointer-events:auto}
+.gaveta{
+  position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(100%,460px);background:var(--web-fundo-menu);
+  display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1);box-shadow:var(--app-sombra-alta);
+}
+[data-theme="alto-contraste"] .gaveta{border-left:2px solid var(--branco)}
+.gaveta.aberta{transform:translateX(0)}
+.gaveta-topo{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--web-fundo-cabecalho);color:var(--web-texto-claro);flex:none}
+.gaveta-topo h2{margin:0;font-size:1.125rem;line-height:1.2;font-weight:600;color:var(--web-texto-claro)}
+.gaveta-topo .passo{margin-left:auto;font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;color:var(--web-texto-apoio-escuro)}
+.gaveta-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px}
+.gaveta-pe{flex:none;background:var(--web-fundo);border-top:1px solid var(--web-borda);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+
+.grupo-carrinho{margin-bottom:16px}
+.grupo-cab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 2px 8px}
+.grupo-cab b{font-size:.875rem;color:var(--web-titulo);font-weight:600;line-height:1.3}
+.grupo-cab span{font-size:.75rem;color:var(--web-texto-meta);white-space:nowrap}
+.linha{background:var(--web-fundo);border:1px solid var(--web-borda);border-radius:var(--web-raio-card);padding:12px;margin-bottom:8px;display:flex;gap:12px;position:relative}
+.linha-foto{width:64px;height:64px;flex:none;border-radius:var(--web-raio-caixa);overflow:hidden;position:relative;background:var(--web-fundo-secao)}
+.linha-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.linha-foto .tile span{font-size:28px}
+.linha-dados{flex:1;min-width:0}
+.linha-dados h4{margin:0;font-size:.9375rem;font-weight:600;line-height:1.3;padding-right:26px;color:var(--web-titulo)}
+.linha-preco{font-size:.8125rem;color:var(--web-texto-meta);margin-top:2px;font-variant-numeric:tabular-nums}
+.linha-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;color:var(--web-texto-meta);display:grid;place-items:center;font-size:15px}
+.linha-x:hover{background:var(--web-fundo-secao);color:var(--app-alerta)}
+.corte{margin-top:8px;width:100%;font-size:.8125rem;padding:6px 8px;border:1px solid var(--cinza-medio-claro);border-radius:var(--web-raio-caixa);background:var(--web-fundo);max-width:none}
+.linha-baixo{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+.linha-baixo .passo-qtd{height:34px;width:auto}
+.linha-baixo .passo-qtd button{width:28px;height:28px}
+.linha-total{font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--web-titulo)}
+.limpar{display:block;margin:4px auto 16px;font-size:.8125rem;color:var(--web-texto-meta);text-decoration:underline;text-underline-offset:3px}
+.limpar:hover{color:var(--app-alerta)}
+
+/* ticket / orçamento */
+.ticket{
+  background:var(--web-fundo);border:1px solid var(--web-borda);border-radius:var(--web-raio-card);
+  padding:16px;font-size:.875rem;font-variant-numeric:tabular-nums;
+}
+.ticket h4{margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--cinza-medio-claro);
+  font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;font-weight:600;color:var(--web-texto-meta)}
+.ticket-grupo{margin-top:10px;font-weight:600;color:var(--web-titulo);font-size:.8125rem;line-height:1.3}
+.ticket-grupo small{font-weight:400;color:var(--web-texto-meta)}
+.ticket-item{display:flex;justify-content:space-between;gap:10px;padding:3px 0;line-height:1.4}
+.ticket-item .q{color:var(--web-azul);flex:none;min-width:52px;font-weight:600}
+[data-theme="alto-contraste"] .ticket-item .q{color:var(--ac-amarelo)}
+.ticket-item .n{flex:1;color:var(--web-texto)}
+.ticket-item .n small{color:var(--web-texto-meta)}
+.ticket-item .v{flex:none}
+.ticket-sub{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--web-texto-meta);padding:2px 0 8px;border-bottom:1px dotted var(--cinza-medio-claro)}
+.ticket-linha{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ticket-linha span:first-child{color:var(--web-texto-meta)}
+.ticket-linha.primeira{margin-top:8px;padding-top:10px;border-top:1px dashed var(--cinza-medio-claro)}
+.ticket-linha.forte{font-size:1.125rem;font-weight:600;color:var(--web-titulo);border-top:1px dashed var(--cinza-medio-claro);margin-top:8px;padding-top:12px}
+.ticket-linha.forte span:first-child{color:var(--web-titulo)}
+.ticket-obs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--cinza-medio-claro);color:var(--web-texto-meta);white-space:pre-wrap;word-break:break-word}
+
+/* formulário */
+.bloco-titulo{margin:22px 0 12px;font-size:1rem;font-weight:600;color:var(--web-titulo)}
+.bloco-titulo:first-child{margin-top:0}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:.875rem;font-weight:600;color:var(--web-titulo);margin-bottom:6px}
+.campo input,.campo textarea{
+  width:100%;max-width:none;padding:10px 12px;background:var(--web-fundo);
+  border:1px solid var(--cinza-medio);border-radius:var(--web-raio-caixa);font-size:1rem;
+}
+.campo textarea{resize:vertical;min-height:76px;line-height:1.5}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--web-foco);outline-offset:1px}
+.campo .erro{display:none;font-size:.8125rem;color:var(--app-alerta);margin-top:5px;font-weight:600}
+.campo.invalido input,.campo.invalido textarea{border-color:var(--app-alerta);border-width:2px}
+.campo.invalido .erro{display:block}
+.tel-caixa{display:flex;gap:8px}
+.tel-ddi{flex:none;display:flex;align-items:center;padding:0 12px;background:var(--web-fundo);border:1px solid var(--cinza-medio);border-radius:var(--web-raio-caixa);font-size:.9375rem;color:var(--web-texto-meta)}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.opcao{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--web-fundo);border:1px solid var(--web-borda);border-radius:var(--web-raio-card);cursor:pointer;margin:0;font-weight:400}
+.opcao:hover{border-color:var(--web-azul)}
+.opcao input{appearance:none;width:20px;height:20px;flex:none;margin:1px 0 0;border:2px solid var(--cinza-medio);border-radius:50%;max-width:none;padding:0}
+.opcao input:checked{border-color:var(--web-azul);border-width:6px}
+.opcao:has(input:checked){border-color:var(--web-azul);box-shadow:inset 0 0 0 1px var(--web-azul);background:color-mix(in srgb, var(--web-fundo-claro) 30%, var(--web-fundo))}
+[data-theme="alto-contraste"] .opcao:has(input:checked){background:var(--ac-preto);border-color:var(--ac-amarelo)}
+[data-theme="alto-contraste"] .opcao input:checked{border-color:var(--ac-amarelo)}
+.opcao-txt{flex:1;min-width:0}
+.opcao-txt b{font-size:.9375rem;font-weight:600;color:var(--web-titulo);display:block}
+.opcao-txt small{display:block;font-size:.8125rem;color:var(--web-texto-meta);margin-top:2px;line-height:1.4;word-break:break-word}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.erro-solto{display:none;font-size:.8125rem;color:var(--app-alerta);font-weight:600;margin-top:8px}
+
+.btn{width:100%;padding:13px 16px;border-radius:var(--web-raio-link);font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s, border-color .15s}
+.btn svg{width:20px;height:20px}
+.btn-acao{background:var(--web-acao);color:var(--web-texto-acao)}
+.btn-acao:hover{background:var(--web-acao-hover)}
+.btn-zap{background:#1a8d47;color:#fff}
+.btn-zap:hover{background:#13703a}
+[data-theme="alto-contraste"] .btn-zap{background:var(--ac-amarelo);color:var(--ac-preto)}
+.btn-linha{background:var(--web-botao-secundario-fundo);border:1px solid var(--web-botao-secundario-texto);color:var(--web-botao-secundario-texto)}
+.btn-linha:hover{background:var(--web-acao);color:var(--web-texto-acao);border-color:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pe-resumo{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.pe-resumo .r{font-size:.75rem;letter-spacing:.075rem;text-transform:uppercase;color:var(--web-texto-meta)}
+.pe-resumo .v{font-size:1.375rem;font-weight:600;color:var(--web-titulo);font-variant-numeric:tabular-nums}
+
+.aviso{display:flex;gap:10px;padding:12px 14px;border-radius:var(--web-raio-card);background:var(--web-fundo-claro);color:var(--web-texto);font-size:.875rem;line-height:1.45;margin-bottom:14px;border:1px solid var(--web-contorno)}
+.aviso.ok{background:var(--verde-claro)}
+.aviso.atencao{background:#fff1c7}
+[data-theme="alto-contraste"] .aviso{background:var(--ac-preto);border-color:var(--branco)}
+
+/* ---------- confirmação ---------- */
+.confirma{position:fixed;inset:0;z-index:100;background:var(--web-fundo-menu);overflow-y:auto;display:none}
+.confirma.aberta{display:block}
+.confirma-topo{background:var(--web-fundo-cabecalho);color:var(--web-texto-claro);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.confirma-topo h2{margin:0;font-size:1.125rem;font-weight:600;color:var(--web-texto-claro)}
+.confirma-corpo{max-width:580px;margin:0 auto;padding:20px 16px 60px}
+.cartao-ok{background:var(--web-fundo-escuro);color:var(--web-texto-claro);border-radius:var(--web-raio-card);padding:28px 22px;text-align:center;margin-bottom:16px}
+.cartao-ok .icone{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:var(--verde-embrapa);display:grid;place-items:center}
+.cartao-ok .icone svg{width:30px;height:30px;color:#fff}
+.cartao-ok h2{margin:0;font-size:1.75rem;color:var(--web-texto-claro)}
+.cartao-ok .numped{font-size:.8125rem;letter-spacing:.075rem;text-transform:uppercase;color:var(--web-texto-apoio-escuro);margin-top:6px}
+.cartao-ok p{font-size:.9375rem;color:var(--web-texto-apoio-escuro);margin:12px 0 0;line-height:1.55}
+.cartao-ok p b{color:var(--web-texto-claro)}
+.contato{background:var(--web-fundo);border:1px solid var(--web-borda);border-radius:var(--web-raio-card);padding:18px;margin-top:16px}
+.contato h3{margin:0 0 12px;font-size:1rem;font-weight:600}
+.contato ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.contato li{display:flex;gap:10px;font-size:.875rem;line-height:1.45;margin:0}
+.contato li b{min-width:88px;font-weight:600;color:var(--web-texto-meta);font-size:.75rem;letter-spacing:.05rem;text-transform:uppercase;padding-top:2px}
+.acoes-fim{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+
+/* ---------- botão voltar ---------- */
+.voltar{width:37px;height:37px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--web-botao-icone);color:var(--web-botao-icone-texto)}
+.voltar:hover{background:var(--web-acao-hover);color:var(--web-texto-claro)}
+.voltar svg{width:18px;height:18px}
+
+/* ---------- torrada ---------- */
+.torrada{
+  position:fixed;left:50%;bottom:calc(var(--barra-h) + 20px);z-index:200;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--web-fundo-escuro);color:var(--web-texto-claro);padding:10px 20px;border-radius:var(--web-raio-link);
+  font-size:.875rem;font-weight:600;transition:.25s;box-shadow:var(--app-sombra-alta);max-width:90vw;text-align:center;
+}
+[data-theme="alto-contraste"] .torrada{border:1px solid var(--ac-amarelo)}
+.torrada.aberta{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- janela instalar ---------- */
+.janela{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center}
+.janela.aberta{display:flex}
+.janela-fundo{position:absolute;inset:0;background:rgba(0,38,76,.6)}
+.janela-caixa{position:relative;width:min(100%,480px);max-height:88vh;overflow-y:auto;background:var(--web-fundo);border-radius:16px 16px 0 0;padding:0 20px calc(24px + env(safe-area-inset-bottom));animation:sobeJanela .3s cubic-bezier(.2,.8,.3,1)}
+[data-theme="alto-contraste"] .janela-caixa{border:2px solid var(--branco)}
+@keyframes sobeJanela{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:560px){ .janela{align-items:center} .janela-caixa{border-radius:var(--web-raio-card);padding-bottom:24px} }
+.janela-puxador{width:42px;height:4px;border-radius:2px;background:var(--cinza-medio-claro);margin:10px auto 4px}
+.janela-topo{display:flex;align-items:center;gap:14px;padding:12px 40px 18px 0}
+.janela-icone{width:60px;height:60px;flex:none;border-radius:14px}
+.janela-topo h2{margin:0;font-size:1.25rem;line-height:1.25}
+.janela-topo p{font-size:.875rem;color:var(--web-texto-meta);margin:4px 0 0;line-height:1.4}
+.janela-fechar{position:absolute;top:14px;right:14px}
+.ganhos{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.ganho{background:var(--web-fundo-secao);border-radius:var(--web-raio-card);padding:12px 14px;font-size:.875rem;line-height:1.4}
+.ganho b{display:block;color:var(--web-titulo)}
+.abas{display:flex;gap:6px;margin-bottom:14px;background:var(--web-fundo-secao);padding:4px;border-radius:var(--web-raio-link)}
+.aba{flex:1;padding:8px;border-radius:var(--web-raio-link);font-size:.875rem;font-weight:600;color:var(--web-texto-meta)}
+.aba[aria-selected="true"]{background:var(--web-acao);color:var(--web-texto-acao)}
+.receita{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:12px;margin:0 0 18px;padding:0}
+.receita li{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;line-height:1.5;counter-increment:p;margin:0}
+.receita li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--web-fundo-escuro);color:#fff;font-size:.8125rem;font-weight:600;display:grid;place-items:center}
+[data-theme="alto-contraste"] .receita li::before{background:var(--ac-amarelo);color:var(--ac-preto)}
+.tecla{display:inline-block;background:var(--web-fundo-secao);border:1px solid var(--web-borda);border-radius:5px;padding:0 7px;font-size:.8125rem;white-space:nowrap}
+.instalado{background:var(--verde-claro);color:var(--verde-escuro);border-radius:var(--web-raio-card);padding:14px;font-size:.875rem;text-align:center;line-height:1.5}
+
+/* ---------- rodapé ---------- */
+.embp-footer{margin-top:var(--web-espaco-48)}
+.embp-footer .logo-embrapa{width:140px}
+.embp-footer__infos_info a{color:var(--web-link-rodape)}
+.creditos{font-size:.75rem;line-height:1.5;color:var(--web-link-rodape);margin-top:16px}
+.creditos a{color:var(--web-link-rodape)}
+.rodape-btn{color:var(--web-link-rodape);font-size:.875rem;line-height:18px;text-align:left}
+.rodape-btn:hover{color:var(--web-texto-claro);text-decoration:underline}
+.embp-footer__container2{padding-bottom:calc(20px + var(--barra-h))}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="embp-web">
+<a class="embp-pular-conteudo" href="#main-content">Pular para o conteúdo principal</a>
+
+<!-- ============================ CABEÇALHO ============================ -->
+<header class="embp_header">
+  <div class="embp_header_container">
+    <div class="app-marca">
+      <a class="embp_header_logo" href="https://www.embrapa.br/web/maranhao" title="Embrapa Maranhão"><svg role="img" aria-label="Embrapa" class="logo-embrapa" focusable="false" xmlns="http://www.w3.org/2000/svg" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 769.39 283.99"
+
+>
+ <g>
+  <path fill="#FEFEFE" d="M756.03 189.26c1.15,-11.15 1.27,-15.29 2.07,-19.31l10.57 -48.69c4.93,-21.24 -16.55,-29.4 -35.72,-29.4 -10.56,0 -23.08,1.15 -33.87,5.75 -10.57,4.24 -19.19,12.05 -21.93,25.38l33.76 0c1.03,-5.62 5.73,-14.14 14.47,-14.47 14.46,-0.57 9.99,11.47 8.15,19.74l-11.25 0c-31.01,0 -54.08,9.42 -59.48,32.5 -4.48,19.42 4.59,31.35 26.97,31.35 17.81,0 27.79,-8.84 33.54,-15.5l0.46 0c-1.49,6.66 -2.19,9.65 -2.08,12.65l34.34 0zm-58.11 -30.22c1.38,-6.66 6.33,-9.99 12.18,-12.63 5.39,-2.53 12.52,-2.07 19.98,-2.07 -2.75,12.64 -7.12,27.1 -22.62,27.1 -6.77,0 -11.02,-5.62 -9.54,-12.4z"/>
+  <polygon fill="#FEFEFE" points="103.69,189.26 109.32,162.95 43.41,162.95 49.6,134.12 110.24,134.12 115.98,107.71 55.23,107.71 61.32,79.7 127.35,79.7 132.97,53.29 29.28,53.29 0,189.26 "/>
+  <path fill="#FEFEFE" d="M351.83 141.7c2.53,-11.7 4.6,-29.04 -10.68,-29.04 -16.18,0 -21.47,18.14 -24.11,30.76 -2.3,10.57 -2.87,28.02 10.11,28.02 15.72,0 22.05,-17.45 24.68,-29.74z"/>
+  <path fill="#FEFEFE" d="M492.96 159.04c-1.49,6.78 2.76,12.4 9.53,12.4 15.51,0 19.86,-14.47 22.62,-27.1 -7.57,0 -14.58,-0.46 -20.1,2.07 -5.84,2.64 -10.67,5.97 -12.05,12.63z"/>
+  <path fill="#FEFEFE" d="M626.05 142.04c-2.54,12.07 -8.5,29.4 -23.65,29.4 -15.05,0 -13.56,-17.33 -11.03,-29.4 2.64,-12.04 8.61,-29.38 23.77,-29.38 15.05,0 13.55,17.34 10.91,29.38zm-197.17 9.41l-8.14 37.81 -35.72 0 15.05 -70.18c1.84,-8.51 2.87,-14.11 4.01,-24.34l36.4 0 -3.21 17.68 0.35 0c7.57,-15.63 20.32,-20.88 36.17,-20.56l-6.56 30.43c-2.63,-0.22 -5.04,-0.22 -7.57,-0.22 -18.72,0.22 -27.43,11.36 -30.78,29.38zm204.41 -59.59c-13.9,0 -24.7,5.17 -34.23,16.31l-0.33 0 2.87 -13.43 -35.84 0 -20.34 94.52 -2.88 0 -25.81 0c-0.11,-3.01 0.58,-5.99 1.94,-12.66l-0.34 0c-5.73,6.67 -15.84,15.51 -33.52,15.51 -22.39,0 -31.46,-11.93 -26.98,-31.35 5.4,-23.07 28.47,-32.5 59.36,-32.5l11.37 0c1.83,-8.27 6.32,-20.31 -8.15,-19.74 -8.73,0.33 -13.44,8.85 -14.47,14.47l-33.77 0c2.77,-13.33 11.38,-21.14 21.94,-25.38 10.79,-4.6 23.2,-5.75 33.76,-5.75 6,0 12.22,0.79 17.76,2.51l-2.58 -12.15c-9.64,-45.36 -55.45,-82.22 -100.81,-82.22l-176.15 0 22.81 107.72 11.72 -54.43 35.83 0 -11.14 51.44 0.46 0c8.38,-8.5 20.79,-12.87 31.58,-12.87 29.04,0 37.32,21.93 31.58,48.7 -6.2,28.81 -24,51.55 -55.24,51.55 -11.02,0 -22.39,-7.24 -22.84,-16.65l-0.69 0 -4.02 13.73 2.67 12.57c9.63,45.35 55.46,82.23 100.7,82.23l176.38 0 -12.44 -58.57 10.23 -47.31 0.34 0c4.82,8.14 13.2,14 23.77,14 30.31,0 49.38,-23.66 55.34,-51.33 5.4,-24.91 -1.72,-48.92 -29.84,-48.92z"/>
+  <path fill="#FEFEFE" d="M261.61 91.86c-14.25,0.47 -28.6,6.78 -37.44,18.16 -1.49,-11.49 -13.2,-17.58 -24.68,-17.58 -14.13,0 -27.68,4.94 -37.1,17.91l-0.34 0 2.86 -15.61 -35.47 0c-1.27,10.23 -2.3,15.83 -4.14,24.35l-15.15 70.17 35.83 0 11.69 -54.21c0.24,-1.16 2.2,-20.57 19.88,-20.57 11.14,0 11.25,10 9.64,19.29l-11.94 55.49 35.83 0 11.6 -54.21c0.35,-1.16 2.18,-20.57 19.98,-20.57 11.03,0 11.14,10 9.53,19.29l-11.94 55.49 31.09 0 17.56 -81.53c-3.87,-10.05 -13.81,-15.87 -27.29,-15.87z"/>
+ </g>
+</svg></a>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="app-nome"><b id="nomeCurto">Feirinha</b><span id="subMarca">Agricultura Familiar · MA</span></div>
+    </div>
+    <div class="topo-acoes">
+      <button class="btn-circulo" id="btnContraste" aria-pressed="false" title="Alto contraste" aria-label="Ativar alto contraste">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn-topo" id="btnInstalarTopo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg><span class="rot">Baixar app</span><span class="embp-sr-only">Baixar o aplicativo</span>
+      </button>
+      <button class="btn-topo cheio" id="btnCarrinhoTopo" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/></svg>
+        <span class="rot">Carrinho</span><span class="bolha oculto" id="bolhaQtd">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ BANNER ============================ -->
+<div class="embp-page-banner">
+  <div class="embp-container">
+    <nav class="embp__breadcrumb" aria-label="Caminho de navegação"><ol><li><a href="https://www.embrapa.br/web/maranhao">Embrapa Maranhão</a></li><li><span>Agricultura familiar</span></li><li><span aria-current="page" id="migalhaNome">Feirinha</span></li></ol></nav>
+    <p class="embp-chapeu">Feira virtual · cooperativas, associações e comunidades</p>
+    <h1 id="nomeLoja">Feirinha da Agricultura Familiar</h1>
+    <p class="subtitulo" id="subtituloLoja">Pescado, mel, babaçu, frutas de quintais produtivos, hortaliças, substratos e mudas — direto de quem produz no Maranhão. Monte a lista e o pedido chega pronto no WhatsApp.</p>
+    <ul class="painel-stats" aria-label="Números da feira">
+      <li><b id="stProdutos">0</b><span>produtos</span></li>
+      <li><b id="stGrupos">0</b><span>grupos produtivos</span></li>
+      <li><b id="stMunicipios">0</b><span>municípios</span></li>
+      <li><b id="stFrete">R$ 0</b><span>frete grátis acima de</span></li>
+    </ul>
+    <div class="embp-search-box" role="search">
+      <p class="embp-search-box-title">O que você procura?</p>
+      <div class="embp-search-box-geral">
+        <label class="embp-sr-only" for="busca">Buscar produto, produtor ou município</label>
+        <input class="embp-search-box-input" type="search" id="busca" placeholder="Ex.: mel de tiúba, azeite de babaçu, juçara, Lago do Junco…" autocomplete="off">
+        <button class="limpa-busca oculto" id="limpaBusca" aria-label="Limpar busca">✕</button>
+        <button class="embp-search-box-button" id="btnBuscar" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+      </div>
+      <p id="txtEntrega">Entregas na Grande São Luís · pedido mínimo R$ 30,00</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ CATEGORIAS ============================ -->
+<nav class="embp_unidades_menu menu-cat" aria-label="Categorias de produtos"><ul id="menuCat"></ul></nav>
+
+<!-- ============================ CATÁLOGO ============================ -->
+<main id="main-content" class="embp-main">
+  <div class="embp-container">
+    <div class="filtros">
+      <div class="filtro">
+        <label for="fProdutor">Produtor ou comunidade</label>
+        <select id="fProdutor"></select>
+      </div>
+      <div class="filtro">
+        <label for="fOrdem">Ordenar por</label>
+        <select id="fOrdem">
+          <option value="padrao">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="az">Nome (A–Z)</option>
+        </select>
+      </div>
+      <div id="filtroAtivo"></div>
+    </div>
+
+    <div class="titulo-secao">
+      <h2 class="portlet-title-text" id="tituloSecao">Tudo da feira</h2>
+      <span class="embp-chapeu" id="contagem"></span>
+    </div>
+    <ul class="grade" id="grade" aria-live="polite"></ul>
+
+    <section class="secao-produtores" id="produtores" aria-labelledby="tProdutores">
+      <h2 class="portlet-title-text" id="tProdutores">Quem produz</h2>
+      <p class="embp-destaque-texto">Cada pedido é separado por grupo produtivo. A feira reúne os itens, confere peso e valor com cada produtor e entrega tudo junto.</p>
+      <ul class="grade-produtores" id="gradeProdutores"></ul>
+    </section>
+
+    <p class="embp-aviso" style="margin-top:var(--web-espaco-32)"><strong>Dados de demonstração.</strong> Nomes dos grupos produtivos, comunidades, preços, WhatsApp e chave Pix são ilustrativos. Edite os blocos <code>LOJA</code>, <code>PRODUTORES</code> e <code>PRODUTOS</code> no início do script antes de publicar.</p>
+  </div>
+</main>
+
+<footer class="embp-footer">
+  <div class="embp-footer__container">
+    <div class="embp-footer__infos">
+      <div class="embp-footer__infos_logo"><svg role="img" aria-label="Embrapa" class="logo-embrapa" focusable="false" xmlns="http://www.w3.org/2000/svg" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 769.39 283.99"
+
+>
+ <g>
+  <path fill="#FEFEFE" d="M756.03 189.26c1.15,-11.15 1.27,-15.29 2.07,-19.31l10.57 -48.69c4.93,-21.24 -16.55,-29.4 -35.72,-29.4 -10.56,0 -23.08,1.15 -33.87,5.75 -10.57,4.24 -19.19,12.05 -21.93,25.38l33.76 0c1.03,-5.62 5.73,-14.14 14.47,-14.47 14.46,-0.57 9.99,11.47 8.15,19.74l-11.25 0c-31.01,0 -54.08,9.42 -59.48,32.5 -4.48,19.42 4.59,31.35 26.97,31.35 17.81,0 27.79,-8.84 33.54,-15.5l0.46 0c-1.49,6.66 -2.19,9.65 -2.08,12.65l34.34 0zm-58.11 -30.22c1.38,-6.66 6.33,-9.99 12.18,-12.63 5.39,-2.53 12.52,-2.07 19.98,-2.07 -2.75,12.64 -7.12,27.1 -22.62,27.1 -6.77,0 -11.02,-5.62 -9.54,-12.4z"/>
+  <polygon fill="#FEFEFE" points="103.69,189.26 109.32,162.95 43.41,162.95 49.6,134.12 110.24,134.12 115.98,107.71 55.23,107.71 61.32,79.7 127.35,79.7 132.97,53.29 29.28,53.29 0,189.26 "/>
+  <path fill="#FEFEFE" d="M351.83 141.7c2.53,-11.7 4.6,-29.04 -10.68,-29.04 -16.18,0 -21.47,18.14 -24.11,30.76 -2.3,10.57 -2.87,28.02 10.11,28.02 15.72,0 22.05,-17.45 24.68,-29.74z"/>
+  <path fill="#FEFEFE" d="M492.96 159.04c-1.49,6.78 2.76,12.4 9.53,12.4 15.51,0 19.86,-14.47 22.62,-27.1 -7.57,0 -14.58,-0.46 -20.1,2.07 -5.84,2.64 -10.67,5.97 -12.05,12.63z"/>
+  <path fill="#FEFEFE" d="M626.05 142.04c-2.54,12.07 -8.5,29.4 -23.65,29.4 -15.05,0 -13.56,-17.33 -11.03,-29.4 2.64,-12.04 8.61,-29.38 23.77,-29.38 15.05,0 13.55,17.34 10.91,29.38zm-197.17 9.41l-8.14 37.81 -35.72 0 15.05 -70.18c1.84,-8.51 2.87,-14.11 4.01,-24.34l36.4 0 -3.21 17.68 0.35 0c7.57,-15.63 20.32,-20.88 36.17,-20.56l-6.56 30.43c-2.63,-0.22 -5.04,-0.22 -7.57,-0.22 -18.72,0.22 -27.43,11.36 -30.78,29.38zm204.41 -59.59c-13.9,0 -24.7,5.17 -34.23,16.31l-0.33 0 2.87 -13.43 -35.84 0 -20.34 94.52 -2.88 0 -25.81 0c-0.11,-3.01 0.58,-5.99 1.94,-12.66l-0.34 0c-5.73,6.67 -15.84,15.51 -33.52,15.51 -22.39,0 -31.46,-11.93 -26.98,-31.35 5.4,-23.07 28.47,-32.5 59.36,-32.5l11.37 0c1.83,-8.27 6.32,-20.31 -8.15,-19.74 -8.73,0.33 -13.44,8.85 -14.47,14.47l-33.77 0c2.77,-13.33 11.38,-21.14 21.94,-25.38 10.79,-4.6 23.2,-5.75 33.76,-5.75 6,0 12.22,0.79 17.76,2.51l-2.58 -12.15c-9.64,-45.36 -55.45,-82.22 -100.81,-82.22l-176.15 0 22.81 107.72 11.72 -54.43 35.83 0 -11.14 51.44 0.46 0c8.38,-8.5 20.79,-12.87 31.58,-12.87 29.04,0 37.32,21.93 31.58,48.7 -6.2,28.81 -24,51.55 -55.24,51.55 -11.02,0 -22.39,-7.24 -22.84,-16.65l-0.69 0 -4.02 13.73 2.67 12.57c9.63,45.35 55.46,82.23 100.7,82.23l176.38 0 -12.44 -58.57 10.23 -47.31 0.34 0c4.82,8.14 13.2,14 23.77,14 30.31,0 49.38,-23.66 55.34,-51.33 5.4,-24.91 -1.72,-48.92 -29.84,-48.92z"/>
+  <path fill="#FEFEFE" d="M261.61 91.86c-14.25,0.47 -28.6,6.78 -37.44,18.16 -1.49,-11.49 -13.2,-17.58 -24.68,-17.58 -14.13,0 -27.68,4.94 -37.1,17.91l-0.34 0 2.86 -15.61 -35.47 0c-1.27,10.23 -2.3,15.83 -4.14,24.35l-15.15 70.17 35.83 0 11.69 -54.21c0.24,-1.16 2.2,-20.57 19.88,-20.57 11.14,0 11.25,10 9.64,19.29l-11.94 55.49 35.83 0 11.6 -54.21c0.35,-1.16 2.18,-20.57 19.98,-20.57 11.03,0 11.14,10 9.53,19.29l-11.94 55.49 31.09 0 17.56 -81.53c-3.87,-10.05 -13.81,-15.87 -27.29,-15.87z"/>
+ </g>
+</svg></div>
+      <span class="embp-footer__infos_info">Embrapa Maranhão<br>Praça da República, 147 - Diamante, São Luís, MA<br>CEP 65020-500 / Telefone (98) 3878-2234</span>
+      <p class="creditos" id="creditosFotos"></p>
+    </div>
+    <nav class="embp-footer__menus" aria-label="Rodapé">
+      <div class="embp-footer__menus_menu"><h3>Produtos</h3><ul id="rodapeCats"></ul></div>
+      <div class="embp-footer__menus_menu"><h3>A feira</h3><ul>
+        <li class="embp-footer__menus_menu_item"><a href="#produtores">Quem produz</a></li>
+        <li class="embp-footer__menus_menu_item"><span class="embp-footer__infos_info" id="rodapeEntrega"></span></li>
+        <li class="embp-footer__menus_menu_item"><button class="rodape-btn" id="btnInstalarRodape">Instalar a Feirinha no celular</button></li>
+      </ul></div>
+      <div class="embp-footer__menus_menu"><h3>Institucional</h3><ul>
+        <li class="embp-footer__menus_menu_item"><a href="https://www.embrapa.br/">Portal Embrapa</a></li>
+        <li class="embp-footer__menus_menu_item"><a href="https://www.embrapa.br/web/maranhao">Embrapa Maranhão</a></li>
+      </ul></div>
+    </nav>
+  </div>
+  <section class="embp-footer__container2"><div><p>Todos os direitos reservados, conforme Lei nº 9.610</p><p id="rodapeNome">Feirinha da Agricultura Familiar</p></div></section>
+</footer>
+
+<!-- ============================ JANELA: BAIXAR APLICATIVO ============================ -->
+<div class="janela" id="janelaApp" role="dialog" aria-modal="true" aria-labelledby="tituloApp">
+  <div class="janela-fundo" data-fecha-janela></div>
+  <div class="janela-caixa">
+    <div class="janela-puxador" aria-hidden="true"></div>
+    <button class="voltar janela-fechar" data-fecha-janela aria-label="Fechar">✕</button>
+    <div class="janela-topo">
+      <img class="janela-icone" src="icone-192.png" alt="" width="60" height="60">
+      <div>
+        <h2 id="tituloApp">Leve a feira no bolso</h2>
+        <p>Instale a Feirinha na tela inicial. Não ocupa espaço e não precisa de loja de aplicativos.</p>
+      </div>
+    </div>
+    <div class="ganhos">
+      <div class="ganho"><b>Abre em um toque</b>Ícone na tela inicial, tela cheia, sem barra do navegador.</div>
+      <div class="ganho"><b>Funciona sem internet</b>O catálogo fica salvo no aparelho. Monte a lista e envie quando o sinal voltar.</div>
+      <div class="ganho"><b>Atalhos por categoria</b>Segure o ícone para ir direto a Pescados, Mel, Babaçu ou Hortaliças.</div>
+    </div>
+    <div id="areaInstalar"></div>
+  </div>
+</div>
+
+<!-- ============================ BARRA FIXA ============================ -->
+<div class="barra" id="barra">
+  <button class="barra-btn" id="btnVerCarrinho">
+    <span class="qt" id="barraQtd">0</span>
+    <span class="rot">Ver carrinho</span>
+    <span class="tot" id="barraTotal">R$ 0,00</span>
+  </button>
+</div>
+
+<!-- ============================ GAVETA ============================ -->
+<div class="cortina" id="cortina"></div>
+<aside class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="gavetaTitulo">
+  <div class="gaveta-topo">
+    <button class="voltar" id="btnVoltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <h2 id="gavetaTitulo">Carrinho</h2>
+    <span class="passo" id="gavetaPasso">Etapa 1 de 2</span>
+  </div>
+  <div class="gaveta-corpo" id="gavetaCorpo"></div>
+  <div class="gaveta-pe" id="gavetaPe"></div>
+</aside>
+
+<!-- ============================ CONFIRMAÇÃO ============================ -->
+<section class="confirma" id="confirma" aria-live="polite">
+  <div class="confirma-topo">
+    <button class="voltar" id="btnFechaConfirma" aria-label="Voltar ao catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <h2>Andamento do pedido</h2>
+  </div>
+  <div class="confirma-corpo" id="confirmaCorpo"></div>
+</section>
+
+<div class="torrada" id="torrada" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   FEIRINHA DA AGRICULTURA FAMILIAR — catálogo + carrinho + WhatsApp
+   ----------------------------------------------------------------
+   PARA COLOCAR NO AR, EDITE OS BLOCOS LOJA, PRODUTORES E PRODUTOS.
+   Todos os valores em reais (ex.: 28.00). As contas são feitas em
+   centavos inteiros, então não há erro de arredondamento.
+   ================================================================ */
+
+const LOJA = {
+  nome: "Feirinha da Agricultura Familiar",
+  nomeCurto: "Feirinha",
+  cidade: "São Luís · MA",
+
+  /* ⚠️ TROQUE: número da central que recebe os pedidos (55 + DDD + número, só dígitos) */
+  whatsapp: "5598999999999",
+
+  instagram: "@feirinhaagrofamiliar",
+  email: "contato@feirinha.exemplo.br",
+  endereco: "Ponto de retirada da Feirinha — Centro, São Luís/MA",
+
+  pixChave: "12.345.678/0001-90",
+  pixTitular: "FEIRINHA AGRICULTURA FAMILIAR",
+
+  taxaEntrega: 12.00,          // R$ por pedido
+  entregaGratisAcima: 150.00,  // subtotal a partir do qual a entrega é grátis
+  pedidoMinimo: 30.00,
+  areaEntrega: "Grande São Luís",
+  diasEntrega: "terças e sextas"
+};
+
+/* ----------------------------------------------------------------
+   GRUPOS PRODUTIVOS (cooperativas, associações, grupos de mulheres…)
+   ---------------------------------------------------------------- */
+const PRODUTORES = [
+  { id:"raposa",      nome:"Pescadores Artesanais da Raposa",           tipo:"Associação",        comunidade:"Vila pesqueira",       municipio:"Raposa",              regiao:"Ilha de São Luís" },
+  { id:"baixada",     nome:"Piscicultores Familiares da Baixada",      tipo:"Cooperativa",       comunidade:"Campos de Viana",      municipio:"Viana",               regiao:"Baixada Maranhense" },
+  { id:"apis",        nome:"Apicultores do Baixo Parnaíba",            tipo:"Associação",        comunidade:"Assentamento Boa Vista", municipio:"Chapadinha",        regiao:"Leste Maranhense" },
+  { id:"tiuba",       nome:"Meliponicultores da Tiúba",                tipo:"Grupo produtivo",   comunidade:"Povoado Santa Rita",   municipio:"Palmeirândia",        regiao:"Baixada Maranhense" },
+  { id:"mearim",      nome:"Cooperativa Agroextrativista do Médio Mearim", tipo:"Cooperativa",   comunidade:"Centro do Coco",       municipio:"Lago do Junco",       regiao:"Médio Mearim" },
+  { id:"quebradeiras",nome:"Mulheres Quebradeiras de Coco de Lima Campos", tipo:"Grupo de mulheres", comunidade:"Povoado Ludovico", municipio:"Lima Campos",         regiao:"Médio Mearim" },
+  { id:"lumiar",      nome:"Agricultores Agroecológicos de Paço do Lumiar", tipo:"Associação",   comunidade:"Iguaíba",              municipio:"Paço do Lumiar",      regiao:"Ilha de São Luís" },
+  { id:"maracana",    nome:"Rede de Quintais Produtivos do Maracanã",  tipo:"Associação",        comunidade:"Maracanã",             municipio:"São Luís",            regiao:"Ilha de São Luís" },
+  { id:"ribamar",     nome:"Horticultores do Cinturão Verde",          tipo:"Cooperativa",       comunidade:"Panaquatira",          municipio:"São José de Ribamar", regiao:"Ilha de São Luís" },
+  { id:"itapecuru",   nome:"Cooperativa da Agricultura Familiar do Itapecuru", tipo:"Cooperativa", comunidade:"Quilombo Santa Rosa", municipio:"Itapecuru-Mirim",    regiao:"Vale do Itapecuru" }
+];
+
+/* ----------------------------------------------------------------
+   CATEGORIAS — "tom" é a cor do cartão quando não há foto
+   ---------------------------------------------------------------- */
+const CATEGORIAS = [
+  { id:"todos",     nome:"Tudo da feira",      emo:"🧺" },
+  { id:"pescado",   nome:"Pescados",           emo:"🐟", tom:"#3a74b0" },
+  { id:"mel",       nome:"Mel e derivados",    emo:"🍯", tom:"#f39325" },
+  { id:"babacu",    nome:"Babaçu",             emo:"🌴", tom:"#914c15" },
+  { id:"frutas",    nome:"Frutas e polpas",    emo:"🥭", tom:"#03979d" },
+  { id:"hortalicas",nome:"Hortaliças",         emo:"🥬", tom:"#74b959" },
+  { id:"roca",      nome:"Da roça",            emo:"🌾", tom:"#c7a530" },
+  { id:"plantio",   nome:"Substratos e mudas", emo:"🌱", tom:"#00773d" }
+];
+
+const CORTES = ["Inteiro limpo", "Em postas", "Filé", "Inteiro com escama"];
+
+/* ----------------------------------------------------------------
+   FOTOS REAIS — Wikimedia Commons (licenças livres, crédito no rodapé).
+   Se a foto não carregar, aparece o cartão ilustrado da categoria.
+   Para usar foto própria do produtor: no produto, foto:"img/mel-500.jpg"
+   ---------------------------------------------------------------- */
+const FOTOS = {
+  "babacu": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Baba%C3%A7u.jpg/500px-Baba%C3%A7u.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/9/97/Baba%C3%A7u.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Baba%C3%A7u.jpg"
+  },
+  "favo": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%A1%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BC%D1%91%D0%B4.jpg/500px-%D0%A1%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BC%D1%91%D0%B4.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%D0%A1%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BC%D1%91%D0%B4.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BC%D1%91%D0%B4.jpg"
+  },
+  "polen": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Bees_Collecting_Pollen_2004-08-14.jpg/500px-Bees_Collecting_Pollen_2004-08-14.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Bees_Collecting_Pollen_2004-08-14.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Bees_Collecting_Pollen_2004-08-14.jpg"
+  },
+  "manga": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/500px-Mangos_-_single_and_halved.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/7/74/Mangos_-_single_and_halved.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+  },
+  "banana": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Bananas_white_background_DS.jpg/500px-Bananas_white_background_DS.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/4/44/Bananas_white_background_DS.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg"
+  },
+  "mamao": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Papaya_cross_section_BNC.jpg/500px-Papaya_cross_section_BNC.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Papaya_cross_section_BNC.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Papaya_cross_section_BNC.jpg"
+  },
+  "abacate": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Avocado_Hass_-_single_and_halved.jpg/500px-Avocado_Hass_-_single_and_halved.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Avocado_Hass_-_single_and_halved.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg"
+  },
+  "limao": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Lime-Whole-Split.jpg/500px-Lime-Whole-Split.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/6/68/Lime-Whole-Split.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg"
+  },
+  "maracuja": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Passionfruit_and_cross_section.jpg/500px-Passionfruit_and_cross_section.jpg",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Passionfruit_and_cross_section.jpg",
+    "p": "https://commons.wikimedia.org/wiki/File:Passionfruit_and_cross_section.jpg"
+  },
+  "batatadoce": {
+    "t": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/500px-Ipomoea_batatas_006.JPG",
+    "o": "https://upload.wikimedia.org/wikipedia/commons/5/58/Ipomoea_batatas_006.JPG",
+    "p": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
+  }
+};
+
+/* ----------------------------------------------------------------
+   CATÁLOGO
+   un:        "kg" vende de 0,5 em 0,5 kg · "un" vende por unidade
+   preco:     R$ por kg ou por unidade. Para "kg" use centavos PARES
+              (ex.: 39.90, 34.50) — assim meio quilo dá valor exato.
+   prod:      id do grupo produtivo (lista PRODUTORES)
+   fresco:    selo "Chegou hoje" · agro: selo "Agroecológico"
+   encomenda: nº de dias de antecedência (selo "Encomenda")
+   corte:     true mostra a escolha de corte do pescado
+   foto:      chave de FOTOS ou caminho de imagem própria
+   ---------------------------------------------------------------- */
+const PRODUTOS = [
+  /* PESCADOS */
+  { id:101, cat:"pescado", prod:"raposa",  nome:"Pescada amarela", preco:39.90, un:"kg", emo:"🐟", corte:true, fresco:true,
+    desc:"Carne branca e firme, a rainha da mesa maranhense.", tags:"pescada amarela peixe" },
+  { id:102, cat:"pescado", prod:"raposa",  nome:"Tainha", preco:22.00, un:"kg", emo:"🐟", corte:true, fresco:true,
+    desc:"Ótima na brasa, com farofa d'água.", tags:"tainha peixe brasa" },
+  { id:103, cat:"pescado", prod:"raposa",  nome:"Serra", preco:34.50, un:"kg", emo:"🐟", corte:true,
+    desc:"Postas firmes, perfeita para fritar.", tags:"serra peixe posta" },
+  { id:104, cat:"pescado", prod:"raposa",  nome:"Camurim (robalo)", preco:52.00, un:"kg", emo:"🐠", corte:true, fresco:true,
+    desc:"Filé macio e sem espinha.", tags:"camurim robalo file" },
+  { id:105, cat:"pescado", prod:"raposa",  nome:"Camarão regional fresco", preco:64.00, un:"kg", emo:"🦐", fresco:true,
+    desc:"Pescado do dia, tamanho médio, com casca.", tags:"camarao regional fresco" },
+  { id:106, cat:"pescado", prod:"raposa",  nome:"Sururu limpo", preco:34.00, un:"kg", emo:"🐚",
+    desc:"Sem casca, pronto pro arroz de sururu.", tags:"sururu marisco" },
+  { id:107, cat:"pescado", prod:"raposa",  nome:"Caranguejo-uçá vivo (unidade)", preco:9.00, un:"un", emo:"🦀", fresco:true,
+    desc:"Gordo e cheio, tirado no mangue.", tags:"caranguejo uca vivo" },
+  { id:108, cat:"pescado", prod:"raposa",  nome:"Camarão seco com casca", preco:59.00, un:"kg", emo:"🍤",
+    desc:"Para o cuxá, o vatapá e a farofa.", tags:"camarao seco cuxa" },
+  { id:109, cat:"pescado", prod:"raposa",  nome:"Peixe salgado seco", preco:42.00, un:"kg", emo:"🐟",
+    desc:"Curado no sal e no sol.", tags:"peixe salgado seco" },
+  { id:110, cat:"pescado", prod:"baixada", nome:"Tambaqui inteiro", preco:24.90, un:"kg", emo:"🐟", corte:true, fresco:true,
+    desc:"Criado em viveiro escavado da Baixada.", tags:"tambaqui piscicultura" },
+  { id:111, cat:"pescado", prod:"baixada", nome:"Costela de tambaqui", preco:39.90, un:"kg", emo:"🐟",
+    desc:"Na brasa é outro nível. Embalada a vácuo.", tags:"tambaqui costela" },
+  { id:112, cat:"pescado", prod:"baixada", nome:"Tilápia em filé", preco:46.00, un:"kg", emo:"🐟",
+    desc:"Filé limpo, congelado em bandeja.", tags:"tilapia file" },
+  { id:113, cat:"pescado", prod:"raposa",  nome:"Gelo em escama (5 kg)", preco:12.00, un:"un", emo:"🧊",
+    desc:"Pra manter o pescado firme até em casa.", tags:"gelo" },
+
+  /* MEL E DERIVADOS */
+  { id:201, cat:"mel", prod:"apis",      nome:"Mel silvestre (pote 500 g)", preco:28.00, un:"un", emo:"🍯", foto:"favo",
+    desc:"Florada do cerrado e da mata de cocais.", tags:"mel abelha apis silvestre" },
+  { id:202, cat:"mel", prod:"itapecuru", nome:"Mel silvestre (pote 500 g)", preco:27.00, un:"un", emo:"🍯",
+    desc:"Colhido por famílias do Vale do Itapecuru.", tags:"mel abelha silvestre" },
+  { id:203, cat:"mel", prod:"apis",      nome:"Mel silvestre (pote 1 kg)", preco:48.00, un:"un", emo:"🍯",
+    desc:"Embalagem família.", tags:"mel abelha 1kg" },
+  { id:204, cat:"mel", prod:"apis",      nome:"Mel em bisnaga (250 g)", preco:16.00, un:"un", emo:"🍯",
+    desc:"Prática para a mesa do café.", tags:"mel bisnaga" },
+  { id:205, cat:"mel", prod:"tiuba",     nome:"Mel de tiúba (250 ml)", preco:45.00, un:"un", emo:"🐝", encomenda:2,
+    desc:"Abelha nativa sem ferrão, mel fino e levemente ácido.", tags:"mel tiuba melipona abelha nativa sem ferrao" },
+  { id:206, cat:"mel", prod:"tiuba",     nome:"Mel de tiúba (500 ml)", preco:80.00, un:"un", emo:"🐝", encomenda:2,
+    desc:"Raridade da Baixada, colheita limitada.", tags:"mel tiuba melipona" },
+  { id:207, cat:"mel", prod:"apis",      nome:"Favo de mel (caixa 300 g)", preco:25.00, un:"un", emo:"🍯", foto:"favo",
+    desc:"Pedaço de favo com mel puro.", tags:"favo mel" },
+  { id:208, cat:"mel", prod:"apis",      nome:"Extrato de própolis (30 ml)", preco:22.00, un:"un", emo:"🧪",
+    desc:"Extrato alcoólico em frasco conta-gotas.", tags:"propolis extrato" },
+  { id:209, cat:"mel", prod:"tiuba",     nome:"Geoprópolis de tiúba (30 ml)", preco:30.00, un:"un", emo:"🧪", encomenda:2,
+    desc:"Própolis da abelha nativa, tradição da Baixada.", tags:"geopropolis tiuba" },
+  { id:210, cat:"mel", prod:"apis",      nome:"Pólen apícola desidratado (100 g)", preco:18.00, un:"un", emo:"🌼", foto:"polen",
+    desc:"Grãos secos, para iogurte e vitamina.", tags:"polen" },
+  { id:211, cat:"mel", prod:"apis",      nome:"Cera de abelha pura (barra 250 g)", preco:20.00, un:"un", emo:"🕯️",
+    desc:"Para velas, cosméticos e marcenaria.", tags:"cera abelha" },
+  { id:212, cat:"mel", prod:"apis",      nome:"Xarope de mel, própolis e gengibre (250 ml)", preco:24.00, un:"un", emo:"🍯",
+    desc:"Composto caseiro para os dias de friagem.", tags:"xarope composto mel propolis gengibre" },
+  { id:213, cat:"mel", prod:"apis",      nome:"Sabonete de mel e própolis (90 g)", preco:9.00, un:"un", emo:"🧼",
+    desc:"Feito à mão pelas famílias apicultoras.", tags:"sabonete mel" },
+
+  /* BABAÇU */
+  { id:301, cat:"babacu", prod:"quebradeiras", nome:"Azeite de babaçu artesanal (500 ml)", preco:25.00, un:"un", emo:"🫙", foto:"babacu",
+    desc:"Torrado e pilado à moda das quebradeiras.", tags:"azeite oleo babacu" },
+  { id:302, cat:"babacu", prod:"mearim",       nome:"Azeite de babaçu artesanal (500 ml)", preco:26.00, un:"un", emo:"🫙", foto:"babacu",
+    desc:"Da amêndoa quebrada na comunidade.", tags:"azeite oleo babacu" },
+  { id:303, cat:"babacu", prod:"mearim",       nome:"Óleo de babaçu extravirgem (250 ml)", preco:22.00, un:"un", emo:"🫙",
+    desc:"Prensado a frio, para cozinha e pele.", tags:"oleo babacu extravirgem" },
+  { id:304, cat:"babacu", prod:"mearim",       nome:"Amêndoa de babaçu", preco:14.00, un:"kg", emo:"🥥", foto:"babacu",
+    desc:"Amêndoa selecionada, quebrada à mão.", tags:"amendoa babacu" },
+  { id:305, cat:"babacu", prod:"quebradeiras", nome:"Mesocarpo de babaçu (500 g)", preco:15.00, un:"un", emo:"🥣",
+    desc:"Farinha para mingau, bolo e vitamina.", tags:"mesocarpo farinha babacu" },
+  { id:306, cat:"babacu", prod:"mearim",       nome:"Mesocarpo de babaçu (1 kg)", preco:26.00, un:"un", emo:"🥣",
+    desc:"Embalagem econômica.", tags:"mesocarpo farinha babacu" },
+  { id:307, cat:"babacu", prod:"quebradeiras", nome:"Leite de coco babaçu (500 ml)", preco:12.00, un:"un", emo:"🥛",
+    desc:"Para peixada, arroz e cuscuz. Congelado.", tags:"leite coco babacu" },
+  { id:308, cat:"babacu", prod:"quebradeiras", nome:"Biscoito de mesocarpo (200 g)", preco:10.00, un:"un", emo:"🍪",
+    desc:"Crocante, sem conservantes.", tags:"biscoito mesocarpo" },
+  { id:309, cat:"babacu", prod:"mearim",       nome:"Sabonete de babaçu (100 g)", preco:8.00, un:"un", emo:"🧼",
+    desc:"Hidratante, feito com óleo da cooperativa.", tags:"sabonete babacu" },
+  { id:310, cat:"babacu", prod:"quebradeiras", nome:"Carvão de casca de babaçu (saco 5 kg)", preco:18.00, un:"un", emo:"🔥",
+    desc:"Subproduto do coco: brasa forte e duradoura.", tags:"carvao casca babacu" },
+  { id:311, cat:"babacu", prod:"mearim",       nome:"Torta de babaçu para ração (saco 20 kg)", preco:45.00, un:"un", emo:"🐔", encomenda:3,
+    desc:"Subproduto da prensagem, para aves e gado.", tags:"torta racao babacu" },
+  { id:312, cat:"babacu", prod:"quebradeiras", nome:"Cofo de palha de babaçu", preco:25.00, un:"un", emo:"🧺",
+    desc:"Artesanato trançado à mão.", tags:"cofo palha artesanato" },
+
+  /* FRUTAS E POLPAS — quintais produtivos */
+  { id:401, cat:"frutas", prod:"maracana",  nome:"Polpa de juçara (1 kg)", preco:22.00, un:"un", emo:"🫐",
+    desc:"O açaí do Maranhão, batido no dia.", tags:"jucara acai polpa" },
+  { id:402, cat:"frutas", prod:"itapecuru", nome:"Polpa de juçara (1 kg)", preco:20.00, un:"un", emo:"🫐",
+    desc:"Das touceiras do Vale do Itapecuru.", tags:"jucara acai polpa" },
+  { id:403, cat:"frutas", prod:"maracana",  nome:"Polpa de bacuri (500 g)", preco:18.00, un:"un", emo:"🍈",
+    desc:"Perfumada, para suco, creme e sorvete.", tags:"bacuri polpa" },
+  { id:404, cat:"frutas", prod:"maracana",  nome:"Polpa de cupuaçu (1 kg)", preco:18.00, un:"un", emo:"🍈",
+    desc:"Para suco e doce.", tags:"cupuacu polpa" },
+  { id:405, cat:"frutas", prod:"itapecuru", nome:"Polpa de buriti (500 g)", preco:12.00, un:"un", emo:"🟠",
+    desc:"Rica em vitamina A.", tags:"buriti polpa" },
+  { id:406, cat:"frutas", prod:"itapecuru", nome:"Polpa de acerola (1 kg)", preco:12.00, un:"un", emo:"🍒",
+    desc:"Do quintal pra garrafa de suco.", tags:"acerola polpa" },
+  { id:407, cat:"frutas", prod:"itapecuru", nome:"Polpa de caju (1 kg)", preco:10.00, un:"un", emo:"🍹",
+    desc:"Cajueiros nativos.", tags:"caju polpa" },
+  { id:408, cat:"frutas", prod:"maracana",  nome:"Polpa de cajá (500 g)", preco:9.00, un:"un", emo:"🟡",
+    desc:"Azedinha, ótima com gelo.", tags:"caja polpa" },
+  { id:409, cat:"frutas", prod:"maracana",  nome:"Manga", preco:6.00, un:"kg", emo:"🥭", foto:"manga",
+    desc:"Mangas de quintal, maduras no pé.", tags:"manga fruta" },
+  { id:410, cat:"frutas", prod:"maracana",  nome:"Banana prata (penca)", preco:8.00, un:"un", emo:"🍌", foto:"banana",
+    desc:"Penca com cerca de 12 bananas.", tags:"banana prata" },
+  { id:411, cat:"frutas", prod:"itapecuru", nome:"Mamão formosa", preco:5.00, un:"kg", emo:"🍈", foto:"mamao",
+    desc:"Doce e firme.", tags:"mamao" },
+  { id:412, cat:"frutas", prod:"maracana",  nome:"Abacate", preco:8.00, un:"kg", emo:"🥑", foto:"abacate",
+    desc:"Para vitamina e creme.", tags:"abacate" },
+  { id:413, cat:"frutas", prod:"lumiar",    nome:"Limão", preco:6.00, un:"kg", emo:"🍋", foto:"limao", agro:true,
+    desc:"Não tem peixe sem limão.", tags:"limao" },
+  { id:414, cat:"frutas", prod:"itapecuru", nome:"Maracujá", preco:8.00, un:"kg", emo:"🟡", foto:"maracuja",
+    desc:"Azedo, rende muito suco.", tags:"maracuja" },
+  { id:415, cat:"frutas", prod:"itapecuru", nome:"Caju (bandeja 1 kg)", preco:10.00, un:"un", emo:"🍎",
+    desc:"Para suco e cajuína caseira.", tags:"caju" },
+
+  /* HORTALIÇAS */
+  { id:501, cat:"hortalicas", prod:"ribamar", nome:"Cheiro-verde (maço)", preco:3.50, un:"un", emo:"🌿", fresco:true,
+    desc:"Cebolinha e coentro amarrados na hora.", tags:"cheiro verde coentro cebolinha" },
+  { id:502, cat:"hortalicas", prod:"lumiar",  nome:"Cheiro-verde (maço)", preco:3.00, un:"un", emo:"🌿", agro:true,
+    desc:"Sem veneno, da horta agroecológica.", tags:"cheiro verde coentro cebolinha" },
+  { id:503, cat:"hortalicas", prod:"ribamar", nome:"Alface crespa (pé)", preco:3.00, un:"un", emo:"🥬", fresco:true,
+    desc:"Colhida de manhã.", tags:"alface" },
+  { id:504, cat:"hortalicas", prod:"lumiar",  nome:"Alface crespa (pé)", preco:3.50, un:"un", emo:"🥬", agro:true,
+    desc:"Cultivo agroecológico.", tags:"alface" },
+  { id:505, cat:"hortalicas", prod:"ribamar", nome:"Vinagreira (maço)", preco:3.50, un:"un", emo:"🌺",
+    desc:"Para o arroz de cuxá.", tags:"vinagreira cuxa" },
+  { id:506, cat:"hortalicas", prod:"ribamar", nome:"Couve-folha (maço)", preco:4.00, un:"un", emo:"🥬",
+    desc:"Folhas grandes e tenras.", tags:"couve" },
+  { id:507, cat:"hortalicas", prod:"lumiar",  nome:"Rúcula (maço)", preco:4.00, un:"un", emo:"🥗", agro:true,
+    desc:"Picância na medida.", tags:"rucula" },
+  { id:508, cat:"hortalicas", prod:"ribamar", nome:"Quiabo", preco:10.00, un:"kg", emo:"🫛",
+    desc:"Novinho, para caruru e frango.", tags:"quiabo" },
+  { id:509, cat:"hortalicas", prod:"ribamar", nome:"Maxixe", preco:9.00, un:"kg", emo:"🥒",
+    desc:"Para a maxixada maranhense.", tags:"maxixe" },
+  { id:510, cat:"hortalicas", prod:"ribamar", nome:"Pimenta-de-cheiro (100 g)", preco:4.00, un:"un", emo:"🌶️",
+    desc:"Cheiro forte, ardência suave.", tags:"pimenta cheiro" },
+  { id:511, cat:"hortalicas", prod:"lumiar",  nome:"Tomate-cereja (bandeja 300 g)", preco:7.00, un:"un", emo:"🍅", agro:true,
+    desc:"Docinho, sem agrotóxico.", tags:"tomate cereja" },
+  { id:512, cat:"hortalicas", prod:"ribamar", nome:"Pepino", preco:6.00, un:"kg", emo:"🥒",
+    desc:"Crocante, para salada.", tags:"pepino" },
+  { id:513, cat:"hortalicas", prod:"itapecuru", nome:"Jerimum (abóbora)", preco:5.00, un:"kg", emo:"🎃",
+    desc:"Para quibebe e doce.", tags:"jerimum abobora" },
+  { id:514, cat:"hortalicas", prod:"itapecuru", nome:"Macaxeira", preco:5.00, un:"kg", emo:"🥔",
+    desc:"Cozinha rápido, já descascada a pedido.", tags:"macaxeira mandioca aipim" },
+  { id:515, cat:"hortalicas", prod:"itapecuru", nome:"Batata-doce", preco:6.00, un:"kg", emo:"🍠", foto:"batatadoce",
+    desc:"Roxa, de casca fina.", tags:"batata doce" },
+  { id:516, cat:"hortalicas", prod:"itapecuru", nome:"Feijão-verde", preco:16.00, un:"kg", emo:"🫘",
+    desc:"Debulhado, pronto para cozinhar.", tags:"feijao verde" },
+
+  /* DA ROÇA — farinhas e beneficiados */
+  { id:601, cat:"roca", prod:"itapecuru", nome:"Farinha d'água (1 kg)", preco:10.00, un:"un", emo:"🥣",
+    desc:"Grossa e crocante, de casa de forno.", tags:"farinha dagua" },
+  { id:602, cat:"roca", prod:"itapecuru", nome:"Farinha seca (1 kg)", preco:8.00, un:"un", emo:"🥣",
+    desc:"Fininha, para farofa.", tags:"farinha seca" },
+  { id:603, cat:"roca", prod:"itapecuru", nome:"Goma de tapioca (1 kg)", preco:12.00, un:"un", emo:"⚪",
+    desc:"Fresquinha, para tapioca e beiju.", tags:"goma tapioca polvilho" },
+  { id:604, cat:"roca", prod:"itapecuru", nome:"Arroz da terra pilado (1 kg)", preco:9.00, un:"un", emo:"🍚",
+    desc:"Arroz de sequeiro, pilado na comunidade.", tags:"arroz terra pilado" },
+  { id:605, cat:"roca", prod:"itapecuru", nome:"Castanha de caju torrada (200 g)", preco:18.00, un:"un", emo:"🥜",
+    desc:"Torrada e salgada na medida.", tags:"castanha caju" },
+  { id:606, cat:"roca", prod:"maracana",  nome:"Doce de buriti (pote 250 g)", preco:14.00, un:"un", emo:"🍮",
+    desc:"Receita de família, no tacho.", tags:"doce buriti" },
+  { id:607, cat:"roca", prod:"ribamar",   nome:"Cuxá temperado (pote 300 g)", preco:12.00, un:"un", emo:"🫙",
+    desc:"Vinagreira, gergelim e camarão seco. É só misturar no arroz.", tags:"cuxa vinagreira" },
+
+  /* SUBSTRATOS E MUDAS */
+  { id:701, cat:"plantio", prod:"lumiar", nome:"Substrato para mudas (saco 10 kg)", preco:22.00, un:"un", emo:"🪴", agro:true,
+    desc:"Leve e bem drenado, para sementeira e vaso.", tags:"substrato mudas" },
+  { id:702, cat:"plantio", prod:"mearim", nome:"Substrato de casca de babaçu (saco 10 kg)", preco:20.00, un:"un", emo:"🪴",
+    desc:"Subproduto do coco triturado: retém umidade.", tags:"substrato casca babacu" },
+  { id:703, cat:"plantio", prod:"lumiar", nome:"Húmus de minhoca (saco 5 kg)", preco:25.00, un:"un", emo:"🪱", agro:true,
+    desc:"Adubo orgânico pronto para usar.", tags:"humus minhoca adubo" },
+  { id:704, cat:"plantio", prod:"lumiar", nome:"Composto orgânico (saco 20 kg)", preco:30.00, un:"un", emo:"🍂", agro:true,
+    desc:"Compostagem de resíduos da roça.", tags:"composto organico adubo" },
+  { id:705, cat:"plantio", prod:"ribamar", nome:"Terra vegetal adubada (saco 20 kg)", preco:18.00, un:"un", emo:"🟫",
+    desc:"Para canteiro, horta e jardim.", tags:"terra vegetal adubada" },
+  { id:706, cat:"plantio", prod:"ribamar", nome:"Esterco bovino curtido (saco 20 kg)", preco:15.00, un:"un", emo:"🟫",
+    desc:"Curtido, sem cheiro forte.", tags:"esterco adubo" },
+  { id:707, cat:"plantio", prod:"lumiar", nome:"Biofertilizante líquido (2 L)", preco:15.00, un:"un", emo:"🧴", agro:true,
+    desc:"Diluir em água para regar folhas e solo.", tags:"biofertilizante" },
+  { id:708, cat:"plantio", prod:"lumiar", nome:"Mudas de hortaliças (bandeja c/ 12)", preco:12.00, un:"un", emo:"🌱", agro:true,
+    desc:"Alface, couve ou cheiro-verde — diga qual na observação.", tags:"mudas hortalicas bandeja" },
+  { id:709, cat:"plantio", prod:"maracana", nome:"Muda de juçara (açaí)", preco:8.00, un:"un", emo:"🌴",
+    desc:"Em saquinho, com 30–40 cm.", tags:"muda jucara acai" },
+  { id:710, cat:"plantio", prod:"lumiar", nome:"Muda de acerola enxertada", preco:15.00, un:"un", emo:"🌳", encomenda:3,
+    desc:"Começa a produzir cedo.", tags:"muda acerola frutifera" },
+  { id:711, cat:"plantio", prod:"maracana", nome:"Muda de cupuaçu", preco:12.00, un:"un", emo:"🌳", encomenda:3,
+    desc:"Para quintal produtivo e SAF.", tags:"muda cupuacu frutifera" }
+];
+
+/* ================================================================
+   ESTADO
+   ================================================================ */
+const estado = {
+  categoria: "todos",
+  produtor: "",
+  ordem: "padrao",
+  termo: "",
+  carrinho: [],          // {id, qtd, corte}
+  observacao: "",
+  etapa: "carrinho",     // carrinho | dados
+  entrega: "entrega",    // entrega | retirada
+  pagamento: "",
+  troco: "",
+  cliente: { nome:"", telefone:"", endereco:"", referencia:"" },
+  pedidoNum: null
+};
+const QTD_MAX = 99;
+
+/* ================================================================
+   UTILIDADES — dinheiro sempre em CENTAVOS inteiros
+   ================================================================ */
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const semAcento = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fmtNum = new Intl.NumberFormat("pt-BR", { minimumFractionDigits:2, maximumFractionDigits:2 });
+const centavos = reais => Math.round(reais * 100);
+const dinheiro = c => "R$ " + fmtNum.format(c / 100);
+const MAPA_P = new Map(PRODUTOS.map(p => [p.id, p]));
+const MAPA_G = new Map(PRODUTORES.map(g => [g.id, g]));
+const acha = id => MAPA_P.get(id);
+const grupo = id => MAPA_G.get(id);
+const catDe = id => CATEGORIAS.find(c => c.id === id);
+const passoDe = p => p.un === "kg" ? 0.5 : 1;
+const arred = q => Math.round(q * 10) / 10;
+
+function qtdTexto(item){
+  const p = acha(item.id);
+  if(p.un === "kg") return item.qtd.toFixed(1).replace(".", ",") + " kg";
+  return item.qtd + " un";
+}
+function linhaCent(item){ return Math.round(centavos(acha(item.id).preco) * item.qtd); }
+function subtotal(){ return estado.carrinho.reduce((s, i) => s + linhaCent(i), 0); }
+function frete(){
+  if(estado.entrega === "retirada") return 0;
+  return subtotal() >= centavos(LOJA.entregaGratisAcima) ? 0 : centavos(LOJA.taxaEntrega);
+}
+function total(){ return subtotal() + frete(); }
+function totalItens(){ return estado.carrinho.length; }
+function prazoEncomenda(){ return estado.carrinho.reduce((m, i) => Math.max(m, acha(i.id).encomenda || 0), 0); }
+function precoUnidade(p){ return p.un === "kg" ? "por kg" : "por unidade"; }
+
+/* agrupa o carrinho por grupo produtivo, na ordem da lista PRODUTORES */
+function gruposDoCarrinho(){
+  return PRODUTORES
+    .map(g => ({ g, itens: estado.carrinho.filter(i => acha(i.id).prod === g.id) }))
+    .filter(x => x.itens.length)
+    .map(x => ({ ...x, sub: x.itens.reduce((s, i) => s + linhaCent(i), 0) }));
+}
+
+let torradaTimer;
+function torrada(msg){
+  const t = $("#torrada");
+  t.textContent = msg;
+  t.classList.add("aberta");
+  clearTimeout(torradaTimer);
+  torradaTimer = setTimeout(() => t.classList.remove("aberta"), 2200);
+}
+
+/* foto real por cima do cartão ilustrado; se falhar, o cartão aparece */
+function fotoHTML(p, alt){
+  const c = catDe(p.cat);
+  const tile = `<div class="tile" style="--tom:${c.tom}"><span aria-hidden="true">${p.emo}</span></div>`;
+  if(!p.foto) return tile;
+  const f = FOTOS[p.foto];
+  const src = f ? f.t : p.foto;
+  const reserva = f ? f.o : "";
+  return `${tile}<img src="${esc(src)}" data-reserva="${esc(reserva)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="fotoFalhou(this)">`;
+}
+function fotoFalhou(img){
+  const r = img.dataset.reserva;
+  if(r && img.src !== r){ img.dataset.reserva = ""; img.src = r; }
+  else img.remove();
+}
+
+/* ---------- persistência leve no aparelho ---------- */
+const CHAVE = "feirinha-af-v1";
+function salva(){
+  try{
+    localStorage.setItem(CHAVE, JSON.stringify({
+      carrinho: estado.carrinho, cliente: estado.cliente, entrega: estado.entrega, observacao: estado.observacao
+    }));
+  }catch(_){}
+}
+function carrega(){
+  try{
+    const d = JSON.parse(localStorage.getItem(CHAVE) || "null");
+    if(!d) return;
+    if(Array.isArray(d.carrinho)){
+      estado.carrinho = d.carrinho.filter(i => {
+        const p = acha(i && i.id);
+        if(!p || typeof i.qtd !== "number" || !(i.qtd > 0)) return false;
+        const passo = passoDe(p);
+        i.qtd = Math.min(QTD_MAX, arred(Math.round(i.qtd / passo) * passo)) || passo;
+        i.corte = p.corte ? (CORTES.includes(i.corte) ? i.corte : CORTES[0]) : null;
+        return true;
+      });
+    }
+    if(d.cliente) for(const k of Object.keys(estado.cliente)) if(typeof d.cliente[k] === "string") estado.cliente[k] = d.cliente[k];
+    if(d.entrega === "retirada" || d.entrega === "entrega") estado.entrega = d.entrega;
+    if(typeof d.observacao === "string") estado.observacao = d.observacao;
+  }catch(_){}
+}
+
+/* ================================================================
+   CATÁLOGO
+   ================================================================ */
+function montaMenu(){
+  $("#menuCat").innerHTML = CATEGORIAS.map(c => {
+    const n = c.id === "todos" ? PRODUTOS.length : PRODUTOS.filter(p => p.cat === c.id).length;
+    return `<li><button data-cat="${c.id}" aria-current="${estado.categoria === c.id}">${c.nome}<small>${n}</small></button></li>`;
+  }).join("");
+}
+
+function montaFiltroProdutor(){
+  const tipos = [...new Set(PRODUTORES.map(g => g.tipo))];
+  $("#fProdutor").innerHTML = `<option value="">Todos os ${PRODUTORES.length} grupos produtivos</option>` +
+    tipos.map(t => `<optgroup label="${esc(t)}">${
+      PRODUTORES.filter(g => g.tipo === t).map(g =>
+        `<option value="${g.id}" ${estado.produtor === g.id ? "selected" : ""}>${esc(g.nome)} — ${esc(g.municipio)}</option>`).join("")
+    }</optgroup>`).join("");
+}
+
+function filtrados(){
+  const t = semAcento(estado.termo.trim());
+  let lista = PRODUTOS.filter(p => {
+    const g = grupo(p.prod);
+    if(estado.categoria !== "todos" && p.cat !== estado.categoria) return false;
+    if(estado.produtor && p.prod !== estado.produtor) return false;
+    if(!t) return true;
+    const alvo = semAcento([p.nome, p.tags, p.desc, catDe(p.cat).nome, g.nome, g.comunidade, g.municipio, g.regiao].join(" "));
+    return t.split(/\s+/).every(pal => alvo.includes(pal));
+  });
+  if(estado.ordem === "menor") lista = [...lista].sort((a, b) => a.preco - b.preco);
+  if(estado.ordem === "maior") lista = [...lista].sort((a, b) => b.preco - a.preco);
+  if(estado.ordem === "az")    lista = [...lista].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  return lista;
+}
+
+const ICONE_CASA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const ICONE_MAIS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+
+function montaGrade(){
+  const lista = filtrados();
+  const cat = catDe(estado.categoria);
+  const g = estado.produtor ? grupo(estado.produtor) : null;
+  $("#tituloSecao").textContent = estado.termo ? "Resultados da busca" : cat.nome;
+  $("#contagem").textContent = lista.length ? `${lista.length} ${lista.length === 1 ? "produto" : "produtos"}` : "";
+  $("#filtroAtivo").innerHTML = g
+    ? `<span class="filtro-ativo">Só de ${esc(g.nome)}<button data-limpa-produtor aria-label="Mostrar todos os produtores">✕</button></span>`
+    : "";
+
+  if(!lista.length){
+    $("#grade").innerHTML = `<li class="vazio"><b>Nada encontrado por aqui</b>
+      Tente outro nome, outra categoria ou fale com a feira pelo WhatsApp — o que não está no catálogo, a gente procura com os grupos produtivos.</li>`;
+    return;
+  }
+
+  $("#grade").innerHTML = lista.map(p => {
+    const gp = grupo(p.prod);
+    const item = estado.carrinho.find(i => i.id === p.id);
+    const selos = [
+      p.fresco ? `<span class="selo fresco">Chegou hoje</span>` : "",
+      p.agro ? `<span class="selo agro">Agroecológico</span>` : "",
+      p.encomenda ? `<span class="selo encomenda">Encomenda · ${p.encomenda} ${p.encomenda === 1 ? "dia" : "dias"}</span>` : ""
+    ].join("");
+    const acao = item
+      ? `<div class="passo-qtd" role="group" aria-label="Quantidade de ${esc(p.nome)}">
+           <button data-menos="${p.id}" aria-label="Diminuir">−</button>
+           <span class="valor" aria-live="polite">${qtdTexto(item)}</span>
+           <button data-mais="${p.id}" aria-label="Aumentar">+</button>
+         </div>`
+      : `<button class="btn-add" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)} de ${esc(gp.nome)} ao carrinho">${ICONE_MAIS}Adicionar</button>`;
+    return `
+    <li class="produto">
+      <div class="foto">${fotoHTML(p, p.nome)}${selos ? `<div class="selos">${selos}</div>` : ""}</div>
+      <div class="produto-info">
+        <span class="embp-chapeu">${catDe(p.cat).nome}</span>
+        <h3>${esc(p.nome)}</h3>
+        <p>${esc(p.desc)}</p>
+        <button class="link-produtor" data-produtor="${gp.id}" title="Ver todos os produtos deste grupo">${ICONE_CASA}<span>${esc(gp.nome)} · ${esc(gp.municipio)}</span></button>
+      </div>
+      <div class="produto-preco">
+        <span class="preco">${dinheiro(centavos(p.preco))}<small>${precoUnidade(p)}</small></span>
+        ${acao}
+      </div>
+    </li>`;
+  }).join("");
+}
+
+function montaProdutores(){
+  $("#gradeProdutores").innerHTML = PRODUTORES.map(g => {
+    const ps = PRODUTOS.filter(p => p.prod === g.id);
+    const cats = [...new Set(ps.map(p => catDe(p.cat).nome))].join(" · ");
+    return `<li class="card-produtor">
+      <span class="embp-chapeu">${esc(g.tipo)} · ${esc(g.regiao)}</span>
+      <h3>${esc(g.nome)}</h3>
+      <span class="onde">${esc(g.comunidade)} — ${esc(g.municipio)}/MA</span>
+      <span class="cats">${ps.length} ${ps.length === 1 ? "produto" : "produtos"} · ${esc(cats)}</span>
+      <button class="embp-cards-link" data-produtor="${g.id}">Ver produtos</button>
+    </li>`;
+  }).join("");
+}
+
+function montaNumeros(){
+  $("#stProdutos").textContent = PRODUTOS.length;
+  $("#stGrupos").textContent = PRODUTORES.length;
+  $("#stMunicipios").textContent = new Set(PRODUTORES.map(g => g.municipio)).size;
+  $("#stFrete").textContent = "R$ " + fmtNum.format(LOJA.entregaGratisAcima).replace(/,00$/, "");
+}
+
+/* ================================================================
+   CARRINHO
+   ================================================================ */
+function adicionar(id){
+  const p = acha(id);
+  if(!p) return;
+  const ja = estado.carrinho.find(i => i.id === id);
+  if(ja) return mudarQtd(id, +1);
+  estado.carrinho.push({ id, qtd: passoDe(p), corte: p.corte ? CORTES[0] : null });
+  torrada(`${p.nome} entrou no carrinho`);
+  atualizaTudo();
+}
+
+function mudarQtd(id, dir){
+  const item = estado.carrinho.find(i => i.id === id);
+  if(!item) return;
+  const p = acha(id);
+  const nova = arred(item.qtd + dir * passoDe(p));
+  if(nova > QTD_MAX){ torrada(`Máximo de ${QTD_MAX} ${p.un} por item — fale com a feira para mais`); return; }
+  if(nova <= 0){ estado.carrinho = estado.carrinho.filter(i => i.id !== id); torrada("Item removido"); }
+  else item.qtd = nova;
+  atualizaTudo();
+}
+
+function remover(id){
+  estado.carrinho = estado.carrinho.filter(i => i.id !== id);
+  torrada("Item removido");
+  atualizaTudo();
+}
+
+function atualizaTudo(){
+  montaGrade();
+  const n = totalItens();
+  $("#barraQtd").textContent = n;
+  $("#barraTotal").textContent = dinheiro(subtotal());
+  $("#bolhaQtd").textContent = n;
+  $("#bolhaQtd").classList.toggle("oculto", n === 0);
+  $("#barra").classList.toggle("aberta", n > 0 && !gavetaAberta() && !$("#confirma").classList.contains("aberta"));
+  if(gavetaAberta()) montaGaveta();
+  salva();
+}
+
+/* ================================================================
+   GAVETA
+   ================================================================ */
+function gavetaAberta(){ return $("#gaveta").classList.contains("aberta"); }
+
+function abreGaveta(etapa = "carrinho"){
+  if(!estado.carrinho.length){ torrada("Seu carrinho está vazio"); return; }
+  estado.etapa = etapa;
+  $("#gaveta").classList.add("aberta");
+  $("#cortina").classList.add("aberta");
+  $("#barra").classList.remove("aberta");
+  document.body.classList.add("travado");
+  montaGaveta();
+  $("#gavetaCorpo").scrollTop = 0;
+  $("#btnVoltar").focus({ preventScroll:true });
+}
+
+function fechaGaveta(){
+  $("#gaveta").classList.remove("aberta");
+  $("#cortina").classList.remove("aberta");
+  document.body.classList.remove("travado");
+  estado.etapa = "carrinho";
+  atualizaTudo();
+}
+
+function montaGaveta(){
+  if(!estado.carrinho.length){ fechaGaveta(); return; }
+  estado.etapa === "carrinho" ? telaCarrinho() : telaDados();
+}
+
+/* ---------- etapa 1: carrinho ---------- */
+function telaCarrinho(){
+  $("#gavetaTitulo").textContent = `Carrinho (${totalItens()})`;
+  $("#gavetaPasso").textContent = "Etapa 1 de 2";
+
+  const blocos = gruposDoCarrinho().map(({ g, itens, sub }) => `
+    <div class="grupo-carrinho">
+      <div class="grupo-cab"><b>${esc(g.nome)}</b><span>${esc(g.municipio)} · ${dinheiro(sub)}</span></div>
+      ${itens.map(i => {
+        const p = acha(i.id);
+        const corte = p.corte ? `
+          <select class="corte" data-corte="${p.id}" aria-label="Corte para ${esc(p.nome)}">
+            ${CORTES.map(c => `<option ${i.corte === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>` : "";
+        return `
+        <div class="linha">
+          <div class="linha-foto">${fotoHTML(p, "")}</div>
+          <div class="linha-dados">
+            <h4>${esc(p.nome)}</h4>
+            <div class="linha-preco">${dinheiro(centavos(p.preco))} / ${p.un}${p.encomenda ? ` · encomenda ${p.encomenda} dias` : ""}</div>
+            ${corte}
+            <div class="linha-baixo">
+              <div class="passo-qtd" role="group" aria-label="Quantidade">
+                <button data-menos="${p.id}" aria-label="Diminuir">−</button>
+                <span class="valor">${qtdTexto(i)}</span>
+                <button data-mais="${p.id}" aria-label="Aumentar">+</button>
+              </div>
+              <span class="linha-total">${dinheiro(linhaCent(i))}</span>
+            </div>
+          </div>
+          <button class="linha-x" data-remove="${p.id}" aria-label="Remover ${esc(p.nome)}">✕</button>
+        </div>`;
+      }).join("")}
+    </div>`).join("");
+
+  const falta = centavos(LOJA.entregaGratisAcima) - subtotal();
+  const avisoFrete = falta > 0
+    ? `<div class="aviso"><span aria-hidden="true">🛵</span><span>Faltam <b>${dinheiro(falta)}</b> para a entrega sair de graça.</span></div>`
+    : `<div class="aviso ok"><span aria-hidden="true">✓</span><span>Entrega grátis liberada neste pedido.</span></div>`;
+  const prazo = prazoEncomenda();
+  const avisoPrazo = prazo ? `<div class="aviso atencao"><span aria-hidden="true">📅</span><span>Há itens <b>sob encomenda</b>: o pedido completo fica pronto em até <b>${prazo} ${prazo === 1 ? "dia" : "dias"}</b>.</span></div>` : "";
+
+  $("#gavetaCorpo").innerHTML = `
+    ${blocos}
+    <button class="limpar" id="btnLimpar">Limpar carrinho</button>
+    ${avisoFrete}${avisoPrazo}
+    <div class="campo" style="margin-bottom:0">
+      <label for="obs">Alguma observação para a feira?</label>
+      <textarea id="obs" maxlength="400" placeholder="Ex.: tirar a cabeça da pescada, mudas de alface, deixar com o porteiro…">${esc(estado.observacao)}</textarea>
+    </div>`;
+
+  $("#gavetaPe").innerHTML = `
+    <div class="pe-resumo">
+      <span class="r">Subtotal · ${totalItens()} ${totalItens() === 1 ? "item" : "itens"}</span>
+      <span class="v">${dinheiro(subtotal())}</span>
+    </div>
+    <button class="btn btn-acao" id="btnIrDados">Continuar para os dados</button>`;
+}
+
+/* ---------- etapa 2: dados ---------- */
+function telaDados(){
+  $("#gavetaTitulo").textContent = "Seus dados";
+  $("#gavetaPasso").textContent = "Etapa 2 de 2";
+  const c = estado.cliente;
+  const freteEntrega = subtotal() >= centavos(LOJA.entregaGratisAcima) ? "grátis neste pedido" : dinheiro(centavos(LOJA.taxaEntrega));
+
+  const pagamentos = [
+    { id:"Pix", desc:`Chave ${esc(LOJA.pixChave)} — ${esc(LOJA.pixTitular)}` },
+    { id:"Dinheiro", desc:"Avise se precisa de troco." },
+    { id:"Cartão de débito", desc:"Maquininha na entrega ou na retirada." },
+    { id:"Cartão de crédito", desc:"Maquininha na entrega, à vista." }
+  ];
+
+  $("#gavetaCorpo").innerHTML = `
+    <div class="bloco-titulo">Como você quer receber</div>
+    <div class="opcoes dupla">
+      <label class="opcao">
+        <input type="radio" name="entrega" value="entrega" ${estado.entrega === "entrega" ? "checked" : ""}>
+        <span class="opcao-txt"><b>Entrega</b><small>${esc(LOJA.areaEntrega)}, ${esc(LOJA.diasEntrega)} · ${freteEntrega}</small></span>
+      </label>
+      <label class="opcao">
+        <input type="radio" name="entrega" value="retirada" ${estado.entrega === "retirada" ? "checked" : ""}>
+        <span class="opcao-txt"><b>Retirar</b><small>No ponto da feira, sem taxa</small></span>
+      </label>
+    </div>
+
+    <div class="bloco-titulo">Quem vai receber</div>
+    <div class="campo" id="cNome">
+      <label for="fNome">Nome e sobrenome</label>
+      <input type="text" id="fNome" value="${esc(c.nome)}" placeholder="Como devemos te chamar" autocomplete="name" maxlength="80">
+      <span class="erro">Escreva nome e sobrenome.</span>
+    </div>
+    <div class="campo" id="cTel">
+      <label for="fTel">WhatsApp</label>
+      <div class="tel-caixa">
+        <span class="tel-ddi">+55</span>
+        <input type="tel" id="fTel" value="${esc(c.telefone)}" placeholder="(98) 98765-4321" inputmode="numeric" autocomplete="tel-national">
+      </div>
+      <span class="erro">Informe um número com DDD (10 ou 11 dígitos).</span>
+    </div>
+
+    <div id="blocoEndereco" class="${estado.entrega === "retirada" ? "oculto" : ""}">
+      <div class="campo" id="cEnd">
+        <label for="fEnd">Endereço da entrega</label>
+        <textarea id="fEnd" placeholder="Rua, número, bairro" maxlength="200">${esc(c.endereco)}</textarea>
+        <span class="erro">Precisamos do endereço com rua, número e bairro.</span>
+      </div>
+      <div class="campo">
+        <label for="fRef">Ponto de referência <span style="font-weight:400;color:var(--web-texto-meta)">(opcional)</span></label>
+        <input type="text" id="fRef" value="${esc(c.referencia)}" placeholder="Portão azul, ao lado da padaria…" maxlength="120">
+      </div>
+    </div>
+
+    <div class="bloco-titulo">Forma de pagamento</div>
+    <div class="opcoes" id="pagamentos">
+      ${pagamentos.map(p => `
+        <label class="opcao">
+          <input type="radio" name="pag" value="${p.id}" ${estado.pagamento === p.id ? "checked" : ""}>
+          <span class="opcao-txt"><b>${p.id}</b><small>${p.desc}</small></span>
+        </label>`).join("")}
+    </div>
+    <p class="erro-solto" id="erroPag"></p>
+    <div class="campo ${estado.pagamento === "Dinheiro" ? "" : "oculto"}" id="cTroco" style="margin-top:12px">
+      <label for="fTroco">Precisa de troco para quanto?</label>
+      <input type="text" id="fTroco" value="${esc(estado.troco)}" placeholder="Ex.: 100,00 — deixe vazio se não precisa" inputmode="decimal" maxlength="10">
+      <span class="erro" id="erroTroco">O valor do troco precisa ser maior que o total.</span>
+    </div>
+
+    <div class="bloco-titulo">Orçamento</div>
+    <div id="ticketArea">${ticketHTML()}</div>`;
+
+  montaPeDados();
+}
+
+function montaPeDados(){
+  const minimo = centavos(LOJA.pedidoMinimo);
+  const minimoOk = subtotal() >= minimo;
+  $("#gavetaPe").innerHTML = `
+    ${minimoOk ? "" : `<div class="aviso atencao"><span aria-hidden="true">ℹ️</span><span>O pedido mínimo é ${dinheiro(minimo)}. Adicione mais ${dinheiro(minimo - subtotal())}.</span></div>`}
+    <div class="pe-resumo">
+      <span class="r">Total a pagar</span>
+      <span class="v">${dinheiro(total())}</span>
+    </div>
+    <button class="btn btn-zap" id="btnEnviar" ${minimoOk ? "" : "disabled"}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+      Enviar pedido no WhatsApp
+    </button>`;
+}
+
+function ticketHTML(){
+  const grupos = gruposDoCarrinho();
+  const prazo = prazoEncomenda();
+  const corpo = grupos.map(({ g, itens, sub }) => `
+    <div class="ticket-grupo">${esc(g.nome)} <small>· ${esc(g.municipio)}</small></div>
+    ${itens.map(i => {
+      const p = acha(i.id);
+      return `<div class="ticket-item">
+        <span class="q">${qtdTexto(i)}</span>
+        <span class="n">${esc(p.nome)}${i.corte ? ` <small>· ${esc(i.corte)}</small>` : ""}<br><small>${dinheiro(centavos(p.preco))}/${p.un}</small></span>
+        <span class="v">${dinheiro(linhaCent(i))}</span>
+      </div>`;
+    }).join("")}
+    ${grupos.length > 1 && itens.length > 1 ? `<div class="ticket-sub"><span>Subtotal do grupo</span><span>${dinheiro(sub)}</span></div>` : ""}`).join("");
+
+  return `
+  <div class="ticket">
+    <h4>Orçamento · ${new Date().toLocaleDateString("pt-BR")}</h4>
+    ${corpo}
+    <div class="ticket-linha primeira"><span>Subtotal (${grupos.length} ${grupos.length === 1 ? "grupo" : "grupos"} produtivos)</span><span>${dinheiro(subtotal())}</span></div>
+    <div class="ticket-linha"><span>${estado.entrega === "retirada" ? "Retirada no ponto da feira" : "Taxa de entrega"}</span><span>${frete() === 0 ? "grátis" : dinheiro(frete())}</span></div>
+    ${prazo ? `<div class="ticket-linha"><span>Prazo dos itens sob encomenda</span><span>até ${prazo} ${prazo === 1 ? "dia" : "dias"}</span></div>` : ""}
+    <div class="ticket-linha forte"><span>Total</span><span>${dinheiro(total())}</span></div>
+    ${estado.observacao ? `<div class="ticket-obs"><b>Obs.:</b> ${esc(estado.observacao)}</div>` : ""}
+  </div>`;
+}
+
+/* ================================================================
+   VALIDAÇÃO E ENVIO
+   ================================================================ */
+function mascaraTel(v){
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if(d.length <= 2) return d.length ? `(${d}` : "";
+  if(d.length <= 6) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+  if(d.length <= 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+  return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+}
+
+/* "100", "100,00", "1.000,50", "R$ 50" → centavos; NaN se inválido */
+function lerValor(txt){
+  const t = String(txt).replace(/[R$\s]/g, "");
+  if(!t) return NaN;
+  if(!/^\d{1,3}(\.\d{3})*(,\d{1,2})?$|^\d+(,\d{1,2})?$|^\d+\.\d{1,2}$/.test(t)) return NaN;
+  const norm = /,/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t;
+  return Math.round(parseFloat(norm) * 100);
+}
+
+function coletaDados(){
+  const v = id => ($(id)?.value || "").trim();
+  if($("#fNome")){
+    estado.cliente.nome = v("#fNome");
+    estado.cliente.telefone = v("#fTel");
+    estado.cliente.endereco = v("#fEnd");
+    estado.cliente.referencia = v("#fRef");
+    estado.troco = v("#fTroco");
+  }
+}
+
+function valida(){
+  coletaDados();
+  let ok = true, primeiro = null;
+  const marca = (idCampo, condicao) => {
+    const el = document.getElementById(idCampo);
+    if(!el) return;
+    el.classList.toggle("invalido", !condicao);
+    if(!condicao){ ok = false; primeiro = primeiro || el; }
+  };
+  const nome = estado.cliente.nome.replace(/\s+/g, " ");
+  marca("cNome", nome.length >= 5 && nome.split(" ").filter(x => x.length >= 2).length >= 2);
+  const dig = estado.cliente.telefone.replace(/\D/g, "").length;
+  marca("cTel", dig === 10 || dig === 11);
+  marca("cEnd", estado.entrega === "retirada" || estado.cliente.endereco.length >= 8);
+
+  const erroPag = $("#erroPag");
+  if(!estado.pagamento){
+    erroPag.textContent = "Escolha uma forma de pagamento.";
+    erroPag.style.display = "block";
+    ok = false; primeiro = primeiro || $("#pagamentos");
+  }else erroPag.style.display = "none";
+
+  if(estado.pagamento === "Dinheiro" && estado.troco){
+    const v = lerValor(estado.troco);
+    const erroT = $("#erroTroco");
+    let msg = "";
+    if(isNaN(v)) msg = "Digite só o valor, por exemplo 100,00.";
+    else if(v <= total()) msg = `O troco precisa ser para um valor acima de ${dinheiro(total())}.`;
+    if(erroT) erroT.textContent = msg || erroT.textContent;
+    marca("cTroco", !msg);
+  }else{
+    $("#cTroco")?.classList.remove("invalido");
+  }
+
+  if(subtotal() < centavos(LOJA.pedidoMinimo)) ok = false;
+
+  if(!ok && primeiro){
+    primeiro.scrollIntoView({ behavior:"smooth", block:"center" });
+    primeiro.querySelector("input,textarea")?.focus({ preventScroll:true });
+    torrada("Revise os campos destacados");
+  }
+  return ok;
+}
+
+function mensagemWhatsApp(){
+  const c = estado.cliente;
+  const grupos = gruposDoCarrinho();
+  const prazo = prazoEncomenda();
+  const L = [];
+  L.push(`*PEDIDO #${estado.pedidoNum}*`);
+  L.push(`_${LOJA.nome} — ${LOJA.cidade}_`);
+  L.push("");
+  L.push("*ITENS POR GRUPO PRODUTIVO*");
+  grupos.forEach(({ g, itens, sub }) => {
+    L.push("");
+    L.push(`▸ *${g.nome}* (${g.municipio})`);
+    itens.forEach(i => {
+      const p = acha(i.id);
+      L.push(`• ${qtdTexto(i)} — ${p.nome}${i.corte ? ` (${i.corte})` : ""}`);
+      L.push(`   ${dinheiro(centavos(p.preco))}/${p.un} = *${dinheiro(linhaCent(i))}*`);
+    });
+    if(grupos.length > 1 && itens.length > 1) L.push(`   Subtotal do grupo: ${dinheiro(sub)}`);
+  });
+  L.push("");
+  L.push(`Subtotal: ${dinheiro(subtotal())}`);
+  L.push(estado.entrega === "retirada"
+    ? "Retirada no ponto da feira: sem taxa"
+    : `Taxa de entrega: ${frete() === 0 ? "grátis" : dinheiro(frete())}`);
+  L.push(`*TOTAL: ${dinheiro(total())}*`);
+  if(prazo) L.push(`_Itens sob encomenda: até ${prazo} ${prazo === 1 ? "dia" : "dias"}_`);
+  L.push("");
+  L.push(estado.entrega === "retirada" ? "*RETIRADA*" : "*ENTREGA*");
+  L.push(`Nome: ${c.nome}`);
+  L.push(`WhatsApp: ${c.telefone}`);
+  if(estado.entrega === "entrega"){
+    L.push(`Endereço: ${c.endereco}`);
+    if(c.referencia) L.push(`Referência: ${c.referencia}`);
+  }else{
+    L.push(`Local: ${LOJA.endereco}`);
+  }
+  L.push("");
+  L.push("*PAGAMENTO*");
+  L.push(estado.pagamento);
+  if(estado.pagamento === "Pix") L.push(`Chave: ${LOJA.pixChave} (${LOJA.pixTitular})`);
+  if(estado.pagamento === "Dinheiro" && estado.troco){
+    const v = lerValor(estado.troco);
+    L.push(`Troco para: ${dinheiro(v)} (troco de ${dinheiro(v - total())})`);
+  }
+  if(estado.observacao){
+    L.push("");
+    L.push("*OBSERVAÇÃO*");
+    L.push(estado.observacao);
+  }
+  return L.join("\n");
+}
+
+function linkZap(){ return `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(mensagemWhatsApp())}`; }
+
+function enviarPedido(){
+  if(!valida()) return;
+  estado.pedidoNum = Math.floor(10000 + Math.random() * 90000);
+  salva();
+  window.open(linkZap(), "_blank", "noopener");
+  mostraConfirmacao();
+}
+
+/* ================================================================
+   CONFIRMAÇÃO
+   ================================================================ */
+function mostraConfirmacao(){
+  const c = estado.cliente;
+  const agora = new Date().toLocaleString("pt-BR", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" });
+  const troco = estado.pagamento === "Dinheiro" && estado.troco ? ` · troco para ${dinheiro(lerValor(estado.troco))}` : "";
+
+  $("#confirmaCorpo").innerHTML = `
+    <div class="cartao-ok">
+      <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Pedido montado!</h2>
+      <div class="numped">Pedido #${estado.pedidoNum} · ${agora}</div>
+      <p>Abrimos o WhatsApp com o pedido pronto. <b>Toque em enviar na conversa</b> para a feira receber.
+         A feira confirma peso, disponibilidade e valor final com cada grupo produtivo antes de separar.</p>
+    </div>
+
+    ${ticketHTML()}
+
+    <div class="contato">
+      <h3>${estado.entrega === "retirada" ? "Retirada" : "Entrega"}</h3>
+      <ul>
+        <li><b>Nome</b><span>${esc(c.nome)}</span></li>
+        <li><b>WhatsApp</b><span>${esc(c.telefone)}</span></li>
+        <li><b>${estado.entrega === "retirada" ? "Local" : "Endereço"}</b><span>${estado.entrega === "entrega"
+          ? esc(c.endereco) + (c.referencia ? ` — ${esc(c.referencia)}` : "")
+          : esc(LOJA.endereco)}</span></li>
+        <li><b>Pagamento</b><span>${esc(estado.pagamento)}${troco}</span></li>
+      </ul>
+    </div>
+
+    <div class="contato">
+      <h3>Falar com a feira</h3>
+      <ul>
+        <li><b>WhatsApp</b><a href="https://wa.me/${LOJA.whatsapp}" target="_blank" rel="noopener">+${LOJA.whatsapp}</a></li>
+        <li><b>Instagram</b><span>${esc(LOJA.instagram)}</span></li>
+        <li><b>E-mail</b><a href="mailto:${esc(LOJA.email)}">${esc(LOJA.email)}</a></li>
+      </ul>
+    </div>
+
+    <div class="acoes-fim">
+      <button class="btn btn-zap" id="btnReabrirZap">Abrir o WhatsApp de novo</button>
+      <button class="btn btn-linha" id="btnCopiar">Copiar o resumo do pedido</button>
+      <button class="btn btn-linha" id="btnNovoPedido">Fazer um novo pedido</button>
+    </div>`;
+
+  fechaGaveta();
+  $("#confirma").classList.add("aberta");
+  $("#barra").classList.remove("aberta");
+  document.body.classList.add("travado");
+  $("#confirma").scrollTop = 0;
+}
+
+function novoPedido(){
+  estado.carrinho = [];
+  estado.observacao = "";
+  estado.pagamento = "";
+  estado.troco = "";
+  estado.pedidoNum = null;
+  fechaConfirma();
+}
+
+function fechaConfirma(){
+  $("#confirma").classList.remove("aberta");
+  document.body.classList.remove("travado");
+  atualizaTudo();
+}
+
+/* ================================================================
+   EVENTOS
+   ================================================================ */
+function irParaCatalogo(){
+  const alvo = $("#main-content");
+  window.scrollTo({ top: Math.max(0, alvo.getBoundingClientRect().top + window.scrollY - 60), behavior:"smooth" });
+}
+function escolheProdutor(id){
+  estado.produtor = id;
+  estado.categoria = "todos";
+  montaMenu(); montaFiltroProdutor(); montaGrade(); irParaCatalogo();
+}
+
+$("#menuCat").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if(!b) return;
+  estado.categoria = b.dataset.cat;
+  montaMenu(); montaGrade();
+  b.scrollIntoView({ inline:"center", block:"nearest" });
+  irParaCatalogo();
+});
+
+$("#fProdutor").addEventListener("change", e => { estado.produtor = e.target.value; montaGrade(); });
+$("#fOrdem").addEventListener("change", e => { estado.ordem = e.target.value; montaGrade(); });
+$("#filtroAtivo").addEventListener("click", e => {
+  if(e.target.closest("[data-limpa-produtor]")){ estado.produtor = ""; montaFiltroProdutor(); montaGrade(); }
+});
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-produtor]");
+  if(g) escolheProdutor(g.dataset.produtor);
+});
+
+$("#grade").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  const mais = e.target.closest("[data-mais]");
+  const menos = e.target.closest("[data-menos]");
+  if(add) adicionar(+add.dataset.add);
+  if(mais) mudarQtd(+mais.dataset.mais, +1);
+  if(menos) mudarQtd(+menos.dataset.menos, -1);
+  // devolve o foco ao controle reconstruído
+  const alvo = add || mais || menos;
+  if(alvo){
+    const id = alvo.dataset.add || alvo.dataset.mais || alvo.dataset.menos;
+    const sel = mais ? `[data-mais="${id}"]` : menos ? `[data-menos="${id}"],[data-add="${id}"]` : `[data-mais="${id}"]`;
+    $("#grade").querySelector(sel)?.focus({ preventScroll:true });
+  }
+});
+
+function aplicaBusca(){
+  estado.termo = $("#busca").value;
+  $("#limpaBusca").classList.toggle("oculto", !estado.termo);
+  montaGrade();
+}
+$("#busca").addEventListener("input", aplicaBusca);
+$("#busca").addEventListener("keydown", e => { if(e.key === "Enter"){ aplicaBusca(); irParaCatalogo(); } });
+$("#btnBuscar").addEventListener("click", () => { aplicaBusca(); irParaCatalogo(); });
+$("#limpaBusca").addEventListener("click", () => {
+  $("#busca").value = "";
+  aplicaBusca();
+  $("#busca").focus();
+});
+
+// carrinho
+$("#btnVerCarrinho").addEventListener("click", () => abreGaveta("carrinho"));
+$("#btnCarrinhoTopo").addEventListener("click", () => abreGaveta("carrinho"));
+$("#cortina").addEventListener("click", fechaGaveta);
+$("#btnVoltar").addEventListener("click", () => {
+  if(estado.etapa === "dados"){ coletaDados(); estado.etapa = "carrinho"; montaGaveta(); $("#gavetaCorpo").scrollTop = 0; }
+  else fechaGaveta();
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Escape") return;
+  if($("#janelaApp").classList.contains("aberta")) fechaJanelaApp();
+  else if(gavetaAberta()) fechaGaveta();
+});
+
+$("#gavetaCorpo").addEventListener("click", e => {
+  const mais = e.target.closest("[data-mais]");
+  const menos = e.target.closest("[data-menos]");
+  const rem = e.target.closest("[data-remove]");
+  if(mais) mudarQtd(+mais.dataset.mais, +1);
+  if(menos) mudarQtd(+menos.dataset.menos, -1);
+  if(rem) remover(+rem.dataset.remove);
+  if(e.target.id === "btnLimpar"){
+    estado.carrinho = [];
+    torrada("Carrinho limpo");
+    atualizaTudo();
+  }
+});
+
+$("#gavetaCorpo").addEventListener("change", e => {
+  const sel = e.target.closest("[data-corte]");
+  if(sel){
+    const item = estado.carrinho.find(i => i.id === +sel.dataset.corte);
+    if(item){ item.corte = sel.value; salva(); }
+  }
+  if(e.target.name === "entrega"){
+    estado.entrega = e.target.value;
+    coletaDados();
+    $("#blocoEndereco").classList.toggle("oculto", estado.entrega === "retirada");
+    $("#cEnd")?.classList.remove("invalido");
+    $("#ticketArea").innerHTML = ticketHTML();
+    montaPeDados();
+    salva();
+  }
+  if(e.target.name === "pag"){
+    estado.pagamento = e.target.value;
+    coletaDados();
+    $("#cTroco").classList.toggle("oculto", estado.pagamento !== "Dinheiro");
+    $("#cTroco").classList.remove("invalido");
+    $("#erroPag").style.display = "none";
+  }
+});
+
+$("#gavetaCorpo").addEventListener("input", e => {
+  if(e.target.id === "obs"){ estado.observacao = e.target.value; salva(); }
+  if(e.target.id === "fTel") e.target.value = mascaraTel(e.target.value);
+  if(["fNome","fTel","fEnd","fTroco"].includes(e.target.id)){
+    e.target.closest(".campo")?.classList.remove("invalido");
+    coletaDados(); salva();
+  }
+});
+
+$("#gavetaPe").addEventListener("click", e => {
+  if(e.target.closest("#btnIrDados")){
+    estado.observacao = $("#obs")?.value || "";
+    estado.etapa = "dados";
+    montaGaveta();
+    $("#gavetaCorpo").scrollTop = 0;
+  }
+  if(e.target.closest("#btnEnviar")) enviarPedido();
+});
+
+// confirmação
+$("#btnFechaConfirma").addEventListener("click", fechaConfirma);
+$("#confirmaCorpo").addEventListener("click", e => {
+  if(e.target.closest("#btnNovoPedido")) novoPedido();
+  if(e.target.closest("#btnReabrirZap")) window.open(linkZap(), "_blank", "noopener");
+  if(e.target.closest("#btnCopiar")){
+    navigator.clipboard?.writeText(mensagemWhatsApp())
+      .then(() => torrada("Resumo copiado"))
+      .catch(() => torrada("Não deu para copiar aqui"));
+  }
+});
+
+// alto contraste (padrão Embrapa)
+function aplicaContraste(on){
+  document.documentElement.dataset.theme = on ? "alto-contraste" : "light";
+  $("#btnContraste").setAttribute("aria-pressed", on);
+  $("#btnContraste").setAttribute("aria-label", on ? "Desativar alto contraste" : "Ativar alto contraste");
+  document.querySelector('meta[name="theme-color"]').content = on ? "#000000" : "#3b6792";
+  try{ localStorage.setItem(CHAVE + "-contraste", on ? "1" : "0"); }catch(_){}
+}
+$("#btnContraste").addEventListener("click", () =>
+  aplicaContraste(document.documentElement.dataset.theme !== "alto-contraste"));
+
+/* ================================================================
+   BAIXAR O APLICATIVO (PWA)
+   ================================================================ */
+let convite = null;
+let abaApp = "android";
+const ua = navigator.userAgent;
+const eIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const eAndroid = /Android/.test(ua);
+const jaInstalado = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const podePublicar = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  convite = e;
+  if($("#janelaApp").classList.contains("aberta")) montaAreaInstalar();
+});
+window.addEventListener("appinstalled", () => {
+  convite = null;
+  torrada("Aplicativo instalado");
+  escondeBotoesApp();
+  if($("#janelaApp").classList.contains("aberta")) montaAreaInstalar();
+});
+function escondeBotoesApp(){
+  $("#btnInstalarTopo").classList.add("oculto");
+  $("#btnInstalarRodape").closest("li").classList.add("oculto");
+}
+
+const RECEITAS = {
+  android: [
+    `Toque no menu <span class="tecla">⋮</span> no canto do Chrome.`,
+    `Escolha <b>Instalar aplicativo</b> (ou <b>Adicionar à tela inicial</b>).`,
+    `Confirme em <b>Instalar</b>. O ícone da Feirinha aparece junto dos seus apps.`
+  ],
+  ios: [
+    `Abra esta página no <b>Safari</b>.`,
+    `Toque no botão Compartilhar <span class="tecla">⬆︎</span> na barra de baixo.`,
+    `Role e escolha <b>Adicionar à Tela de Início</b>.`,
+    `Toque em <b>Adicionar</b>. Pronto, a Feirinha vira um ícone.`
+  ],
+  desktop: [
+    `Procure o ícone <span class="tecla">⊕ instalar</span> no fim da barra de endereço.`,
+    `Ou abra o menu <span class="tecla">⋮</span> e escolha <b>Instalar Feirinha</b>.`,
+    `Confirme em <b>Instalar</b> — ela abre em janela própria, sem abas.`
+  ]
+};
+
+function montaAreaInstalar(){
+  const area = $("#areaInstalar");
+  if(jaInstalado()){
+    area.innerHTML = `<div class="instalado"><b>Já está instalado neste aparelho.</b><br>Use o ícone da tela inicial para abrir mais rápido.</div>`;
+    return;
+  }
+  const abas = [{ id:"android", rot:"Android" }, { id:"ios", rot:"iPhone" }, { id:"desktop", rot:"Computador" }];
+  const botaoDireto = (convite && abaApp !== "ios") ? `
+    <button class="btn btn-acao" id="btnInstalarAgora" style="margin-bottom:14px">Instalar agora</button>` : "";
+  const naoPublicado = podePublicar ? "" : `
+    <div class="aviso atencao"><span aria-hidden="true">🔒</span>
+      <span>Abrindo o arquivo direto do computador, o navegador não deixa instalar.
+      Publique a pasta em um endereço <b>https</b> e o botão de instalar aparece sozinho.</span></div>`;
+  const compartilhar = abaApp === "desktop" ? `
+    <button class="btn btn-linha" id="btnMandarLink" style="margin-bottom:14px">Mandar o link para o meu celular</button>` : "";
+  area.innerHTML = `
+    <div class="abas" role="tablist">
+      ${abas.map(a => `<button class="aba" role="tab" data-aba="${a.id}" aria-selected="${abaApp === a.id}">${a.rot}</button>`).join("")}
+    </div>
+    ${botaoDireto}
+    <ol class="receita">${RECEITAS[abaApp].map(p => `<li><span>${p}</span></li>`).join("")}</ol>
+    ${compartilhar}${naoPublicado}`;
+}
+
+function abreJanelaApp(){
+  abaApp = eIOS ? "ios" : (eAndroid ? "android" : "desktop");
+  montaAreaInstalar();
+  $("#janelaApp").classList.add("aberta");
+  document.body.classList.add("travado");
+}
+function fechaJanelaApp(){
+  $("#janelaApp").classList.remove("aberta");
+  if(!gavetaAberta() && !$("#confirma").classList.contains("aberta")) document.body.classList.remove("travado");
+}
+$("#btnInstalarTopo").addEventListener("click", abreJanelaApp);
+$("#btnInstalarRodape").addEventListener("click", abreJanelaApp);
+
+$("#janelaApp").addEventListener("click", async e => {
+  if(e.target.closest("[data-fecha-janela]")) fechaJanelaApp();
+  const aba = e.target.closest("[data-aba]");
+  if(aba){ abaApp = aba.dataset.aba; montaAreaInstalar(); }
+  if(e.target.closest("#btnInstalarAgora") && convite){
+    convite.prompt();
+    const { outcome } = await convite.userChoice;
+    convite = null;
+    if(outcome === "accepted"){ fechaJanelaApp(); escondeBotoesApp(); }
+    else montaAreaInstalar();
+  }
+  if(e.target.closest("#btnMandarLink")){
+    const dados = { title: LOJA.nome, text: "Produtos da agricultura familiar do Maranhão", url: location.href };
+    if(navigator.share){ try{ await navigator.share(dados); }catch(_){} }
+    else navigator.clipboard?.writeText(location.href)
+      .then(() => torrada("Link copiado — cole no WhatsApp e abra no celular"))
+      .catch(() => torrada("Copie o endereço da barra do navegador"));
+  }
+});
+
+if("serviceWorker" in navigator && podePublicar){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+/* ================================================================
+   CONFERÊNCIA DO CATÁLOGO (aparece no console do navegador)
+   ================================================================ */
+function confereCatalogo(){
+  const erros = [];
+  const ids = new Set();
+  PRODUTOS.forEach(p => {
+    if(ids.has(p.id)) erros.push(`id repetido: ${p.id}`);
+    ids.add(p.id);
+    if(!catDe(p.cat) || p.cat === "todos") erros.push(`${p.id}: categoria inválida "${p.cat}"`);
+    if(!grupo(p.prod)) erros.push(`${p.id}: produtor inexistente "${p.prod}"`);
+    if(!(p.preco > 0)) erros.push(`${p.id}: preço inválido`);
+    if(Math.abs(p.preco * 100 - centavos(p.preco)) > 1e-6) erros.push(`${p.id}: preço com mais de 2 casas`);
+    if(p.un !== "kg" && p.un !== "un") erros.push(`${p.id}: unidade "${p.un}"`);
+    if(p.un === "kg" && centavos(p.preco) % 2) erros.push(`${p.id}: preço por kg com centavos ímpares (meio quilo daria fração de centavo)`);
+    if(p.foto && !FOTOS[p.foto] && !/[\/.]/.test(p.foto)) erros.push(`${p.id}: foto "${p.foto}" não existe em FOTOS`);
+  });
+  if(erros.length) console.warn("Catálogo com problemas:\n" + erros.join("\n"));
+  return erros;
+}
+
+/* ================================================================
+   PARTIDA
+   ================================================================ */
+(function iniciar(){
+  document.title = `${LOJA.nome} · Maranhão`;
+  $("#nomeLoja").textContent = LOJA.nome;
+  $("#nomeCurto").textContent = LOJA.nomeCurto;
+  $("#migalhaNome").textContent = LOJA.nomeCurto;
+  $("#rodapeNome").textContent = LOJA.nome;
+  $("#txtEntrega").textContent = `Entregas na ${LOJA.areaEntrega} às ${LOJA.diasEntrega} · pedido mínimo ${dinheiro(centavos(LOJA.pedidoMinimo))} · frete ${dinheiro(centavos(LOJA.taxaEntrega))}`;
+  $("#rodapeEntrega").textContent = `Entregas às ${LOJA.diasEntrega} · pedidos pelo WhatsApp`;
+  $("#rodapeCats").innerHTML = CATEGORIAS.filter(c => c.id !== "todos").map(c =>
+    `<li class="embp-footer__menus_menu_item"><a href="?cat=${c.id}">${c.nome}</a></li>`).join("");
+  const usadas = [...new Set(PRODUTOS.map(p => p.foto).filter(f => FOTOS[f]))];
+  $("#creditosFotos").innerHTML = usadas.length
+    ? `Fotos: Wikimedia Commons, licenças livres — ${usadas.map((k, n) => `<a href="${FOTOS[k].p}" target="_blank" rel="noopener">${n + 1}</a>`).join(", ")}. Demais produtos com ilustração.`
+    : "";
+
+  try{ if(localStorage.getItem(CHAVE + "-contraste") === "1") aplicaContraste(true); }catch(_){}
+
+  const q = new URLSearchParams(location.search);
+  const cat = q.get("cat");
+  if(cat && CATEGORIAS.some(c => c.id === cat)) estado.categoria = cat;
+  const prod = q.get("produtor");
+  if(prod && grupo(prod)) estado.produtor = prod;
+
+  if(jaInstalado()) escondeBotoesApp();
+  carrega();
+  confereCatalogo();
+  montaNumeros();
+  montaMenu();
+  montaFiltroProdutor();
+  montaProdutores();
+  atualizaTudo();
+  if(cat || prod) setTimeout(irParaCatalogo, 50);
+})();
+</script>
+</body>
+</html>

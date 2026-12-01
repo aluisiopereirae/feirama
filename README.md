@@ -1,2 +1,2 @@
-# feirinhama
-plataforma para venda de produtos e subprodutos de produções
+# Feirinha da Agricultura Familiar
+Veja LEIA-ME.md
