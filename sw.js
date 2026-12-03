@@ -2,7 +2,7 @@
    Guarda o app e as fotos no aparelho para abrir mesmo sem internet.
    Ao publicar uma versão nova do catálogo, some 1 em VERSAO. */
 
-const VERSAO = "feirinha-af-v1";
+const VERSAO = "feirinha-af-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
