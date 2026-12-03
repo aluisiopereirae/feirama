@@ -68,9 +68,15 @@ const LOJA = {
 
 ### Fotos
 
-As fotos que já vêm configuradas são do **Wikimedia Commons** (licenças livres, crédito
-no rodapé). O ideal é trocar por **fotos dos próprios produtos dos grupos**: crie a pasta
-`img/`, coloque os arquivos (de preferência 800 × 600 px, JPG) e aponte no campo `foto`.
+As fotos dos produtos ficam na pasta **`img/`** (76 arquivos, um por produto), com nomes
+sem acento e sem espaço — ex.: `foto:"img/polpa-de-caja-500g.webp"`. Para trocar uma foto,
+substitua o arquivo mantendo o mesmo nome ou aponte o campo `foto` para o novo arquivo.
+Use sempre letras minúsculas, sem acentos nem espaços, porque o GitHub Pages diferencia
+maiúsculas de minúsculas.
+
+Os itens que ainda não têm foto própria (manga, banana, mamão, abacate, limão, maracujá,
+batata-doce e favo de mel) continuam com fotos do **Wikimedia Commons** (licenças livres, crédito
+no rodapé).
 
 Toda vez que mudar o catálogo, abra `sw.js` e some 1 em `VERSAO`
 (`"feirinha-af-v1"` → `"feirinha-af-v2"`) para o app atualizar em quem já instalou.
